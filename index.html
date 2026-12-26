@@ -767,6 +767,80 @@ button.linkReset:hover{text-decoration:underline}
 .originMarker.nearFirst{pointer-events:none}
 .originMarker.nearFirst .geoDot{position:absolute;left:-13px;top:-13px;width:44px;height:44px;background:#287cd932;border:3px solid #236eda;box-shadow:0 0 0 2px #fff}
 .geoOrigin .geoDot{flex-shrink:0}
+
+dialog.prefBox[open]{display:flex;flex-direction:column;width:min(490px,94vw);max-height:93vh;max-height:93dvh;overflow:hidden;padding:0;border-radius:21px;background:#fff;--gutter:22px;line-height:1.45}
+.prefBox [hidden]{display:none!important}
+.prefBox button,.prefBox input{touch-action:manipulation}
+.prefBox button:focus-visible,.prefBox input:focus-visible{outline:3px solid #eaaa56;outline-offset:1px}
+.prefTop,.prefLine,.toggleRow,.toggleRow span,.stepper{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prefTop{padding:16px var(--gutter) 10px}
+.prefTop h2{font-size:21px}
+.prefTop button{width:36px;height:36px;border-radius:50%;border:0;background:#f2f5f3;padding:0}
+.prefTabs{display:flex;padding:0 var(--gutter);border-bottom:1px solid var(--line);gap:18px}
+.prefTabs button{flex:1;background:none;color:#5d7471;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;font-size:15px}
+.prefTabs button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+#prefScroll{overflow:auto;min-height:0;overscroll-behavior:contain;padding:16px var(--gutter);scroll-padding:14px}
+.prefBox label{margin:0;font-size:14px}
+.prefBox b{font-weight:700}
+.pairFields,.priceFields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:center}
+.priceFields{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);margin-top:9px}
+.prefBox select,.prefBox #day{margin:0;height:43px;display:block;width:100%;padding:6px 9px;border-radius:10px;font-size:15px}
+.pairFields label{margin-bottom:6px}
+.prefBox .toggleRow{margin:14px 0 0;cursor:pointer;min-height:32px;font-size:15px}
+.prefBox .toggleRow input{appearance:none;-webkit-appearance:none;display:block;position:relative;margin:0;padding:0;flex:none;width:44px;height:26px;border-radius:20px;background:#bbc9c5;border:none}
+.toggleRow input:before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:white;box-shadow:0 1px 3px #002e2726;border-radius:50%}
+.prefBox .toggleRow input:checked{background:var(--green)}
+.toggleRow input:checked:before{left:21px}
+.prefBox #fixHint{display:block;margin:5px 0 0}
+.countLine{margin-top:12px}
+.stepper{border:1px solid var(--line);border-radius:12px;gap:0;overflow:hidden}
+.stepper button{border:0;border-radius:0;width:41px;height:37px;font-size:20px;color:var(--green);padding:0;background:#f2f7f4}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper output{min-width:64px;text-align:center;font-weight:bold;font-size:15px}
+.prefsSection{border-top:1px solid #e3eae5;margin-top:15px;padding-top:14px}
+#weights{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.prefBox .interest{display:inline-flex;align-items:center;background:white;min-width:0;border:1px solid #d1ddd7;border-radius:12px}
+.prefBox .interest button{font-size:14px;line-height:1;font-weight:600;padding:0 13px;height:39px;border:0;background:none;color:#395751}
+.prefBox .interest.active{border-color:#11665c;background:#11665c}
+.prefBox .interest.active button{color:white;padding:0 10px 0 12px}
+.interest .score{display:flex;position:relative;align-items:center}
+.interest .score:before{content:'';width:1px;height:19px;background:#ffffff65;position:absolute;pointer-events:none}
+.interest .score:after{content:'';position:absolute;right:11px;width:5px;height:5px;border:solid white;border-width:0 1.6px 1.6px 0;transform:translateY(-1px) rotate(45deg);pointer-events:none}
+.prefBox .interest select{appearance:none;-webkit-appearance:none;background:transparent;border:none;display:block;width:61px;height:39px;color:white;font-weight:600;font-size:14px;padding:0 17px 0 9px;line-height:normal}
+.interest option{background:white;color:#163e3c}
+.interest:focus-within{outline:2px solid #df9c4d;outline-offset:2px}
+.prefBox .interest button:focus-visible{outline:none;text-decoration:underline}
+@media(hover:hover){.prefBox .interest:not(.active):hover{background:#f0f7f3;border-color:var(--green)}.interest.active button:hover,.interest.active select:hover{background:#ffffff20}}
+@media(max-width:380px){#weights{gap:6px}.prefBox .interest button,.prefBox .interest.active button{padding:0 8px}.prefBox .interest select{width:56px;padding-left:7px}.interest .score:after{right:8px}}
+#alpha{font-size:14px}
+#alpha b{color:var(--green)}
+#alpha span+span b{color:#a54e29}
+.prefBox #mix{appearance:none;display:block;margin:4px 0 0;padding:0;border:0;width:100%;height:27px;background:linear-gradient(90deg,var(--green) var(--portion),#efba86 var(--portion)) no-repeat center / 100% 6px}
+#mix::-webkit-slider-thumb{appearance:none;background:var(--green);width:20px;height:20px;border:2px solid white;box-shadow:0 1px 4px #13322e55;border-radius:50%}
+#mix::-moz-range-thumb{background:var(--green);width:17px;height:17px;border:2px solid white;border-radius:50%}
+.mealOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mealOptions button{padding:7px 2px;min-height:42px;font-size:14px;line-height:1.35;border-radius:11px;overflow-wrap:anywhere}
+.mealOptions button[aria-pressed=true]{color:#095949;border-color:#44927c;background:#e1f3ea}
+.prefBox .mealMore{display:flex;border:0;background:none;color:var(--green);font-size:14px;margin:9px auto 0;padding:9px 14px}
+.mealMore:after{content:'';height:7px;width:7px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin:-4px 0 0 4px}
+.mealMore[aria-expanded=true]:after{transform:rotate(225deg);margin-top:3px}
+.prefFoot{padding:12px var(--gutter) 16px;border-top:1px solid var(--line)}
+.prefFoot .primary{font-size:16px;padding:10px;margin:0}
+.prefFoot #err{color:#a23927;font-size:14px;margin:0 0 9px}
+.prefFoot #err:empty{display:none}
+@media(max-width:480px){
+dialog.prefBox[open]{--gutter:15px}
+.prefTop{padding-top:12px;padding-bottom:4px}
+.prefBox #day,.prefBox select{font-size:16px;padding:5px 6px}
+.pairFields{gap:9px}
+
+
+.mealOptions{gap:6px}
+.mealOptions button{font-size:13px}
+
+.prefFoot{padding-top:10px;padding-bottom:12px}
+}
+@media(max-width:360px){.mealOptions{grid-template-columns:repeat(2,minmax(0,1fr))}.prefBox #day,.prefBox select{font-size:14px}}
 </style>
 <header><div class="inline brand"><div class="logo" id="logo"></div><strong>漫遊臺北</strong><em>TAIPEI DAYS</em></div><div class="inline"><button id="saved" onclick="go(4)"></button><button onclick="downloadTrip()" id="download" title="下載行程"></button></div></header>
 <main><section id="hero"><div id="art"></div><div id="intro"><em>TAIPEI &nbsp; / &nbsp; CITY GUIDE</em><h1>今天，去臺北走走</h1><p id="summary"></p><button class="primary" id="plan" onclick="settings()"></button><button id="justFood" onclick="switchFood('district')">只找美食</button></div></section>
@@ -928,22 +1002,118 @@ function geoStop(){
 }
 
 const opts=(a,v)=>a.map((s,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(s)}</option>`).join(''),btn=(s,f,c='')=>`<button class="${c}" onclick="${f}">${s}</button>`,google=p=>`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[0]+' '+(p[7]||p[1]))}">Google 地圖 ↗</a>`;
-function modal(title,s){$('modal').innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="關閉" onclick="closeM()">'+ic('close')+'</button></div>'+s;$('modal').showModal();$('modal').scrollTop=0}
+function modal(title,s){$('modal').classList.remove('prefBox');$('modal').removeAttribute('aria-label');$('modal').innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="關閉" onclick="closeM()">'+ic('close')+'</button></div>'+s;$('modal').showModal();$('modal').scrollTop=0}
 function closeM(){$('modal').close()}
-function settings(food=false){draft=JSON.parse(JSON.stringify(cfg));modal('旅行設定',`<div class="row"><div><label>旅遊日期</label><input type="date" id="day" value="${cfg.date}"></div><div><label>行政區</label><select id="area">${opts(districts,districts.indexOf(cfg.d))}</select></div></div>
-${food?'':'<label class="geoOpt"><input type="checkbox" id="geoOpt" '+(originFix||locating?'checked':'')+'>從目前位置出發</label><small>'+(originFix?'沿用上次定位，可在「路線」更新。':'套用後定位一次，從距離最近的推薦景點開始。')+'</small>'}
-<label>想去哪裡？</label><small>可複選，調整 1 至 5 分代表興趣程度。</small><div id="weights"></div>
-<label class="row">安排景點 <span id="count">${cfg.n} 站</span></label><input type="range" id="amount" min="1" max="20" value="${cfg.n}" oninput="$('count').textContent=this.value+' 站'">
-<label id="alpha"></label><input type="range" id="mix" min="0" max="10" value="${cfg.a*10}" oninput="mixText()">
-<label id="eat">美食分類</label><small>可複選，符合任一類別即可。</small><div class="tools" id="kinds"></div>
-<label>每人預算（NT$）</label><div class="inline"><select id="lo">${opts(prices,prices.indexOf(cfg.lo))}</select> 至 <select id="hi">${opts([...prices.slice(0,-1),'2000+'],prices.indexOf(cfg.hi))}</select></div>
-<label><input id="local" type="checkbox" ${cfg.local?'checked':''}> 只推薦臺北市餐廳</label><p id="err" role="alert" style="color:#ad3921"></p>${btn('套用設定','apply()','primary')}`);weights();kindsUI();mixText();if(food)$('modal').scrollTop=$('eat').offsetTop-90}
-function mixText(){let x=$('mix').value*10;$('alpha').textContent='個人興趣 '+x+'%　／　熱門度 '+(100-x)+'%'}
-function weights(){$('weights').innerHTML='<div class="tools">'+cats.map((c,i)=>btn(c,'draft.w['+i+']=draft.w['+i+']?0:3;weights()',draft.w[i]?'pick':'')).join('')+'</div>'+cats.map((c,i)=>draft.w[i]?`<div class="inline"><small style="flex:none">${c}</small><input aria-label="${c}" type="range" min="1" max="5" value="${draft.w[i]}" oninput="draft.w[${i}]=+this.value;this.nextElementSibling.textContent=this.value"><b>${draft.w[i]}</b></div>`:'').join('')}
-function kindsUI(){$('kinds').innerHTML=btn('不限','draft.k=[];kindsUI()',!draft.k.length?'pick':'')+kinds.map((k,i)=>btn(esc(k),'toggleKind('+i+')',draft.k.includes(k)?'pick':'')).join('')}
-function toggleKind(i){let k=kinds[i];draft.k=draft.k.includes(k)?draft.k.filter(x=>x!==k):draft.k.concat(k);kindsUI()}
-function apply(){if(!draft.w.some(Boolean)||!$('day').value||+$('lo').value>+$('hi').value){$('err').textContent='請選擇日期、至少一種景點，並確認預算下限沒有超過上限。';return}
-cfg={...draft,d:districts[$('area').value],date:$('day').value,a:$('mix').value/10,n:+$('amount').value,lo:prices[$('lo').value],hi:prices[$('hi').value],local:$('local').checked};const opt=$('geoOpt'),request=opt&&opt.checked&&!originFix&&!locating;
+let allMeals=false, allDistrictMeals=false;
+function settingTab(meals){
+  $('tripForm').hidden=meals;$('mealForm').hidden=!meals;
+  $('tabTrip').setAttribute('aria-pressed',String(!meals));
+  $('tabMeal').setAttribute('aria-pressed',String(meals));
+  $('prefScroll').scrollTop=0
+}
+function prefDialog(title,body){
+  const box=$('modal');
+  box.innerHTML='<div class="prefTop"><h2>'+title+'</h2><button aria-label="關閉" onclick="closeM()">'+ic('close')+'</button></div>'+body;
+  box.classList.add('prefBox');box.setAttribute('aria-label',title);
+  box.showModal();box.scrollTop=0
+}
+function settings(food=false){
+  draft=JSON.parse(JSON.stringify(cfg));allMeals=false;
+  prefDialog('旅行設定',`
+    <div class="prefTabs" role="group" aria-label="設定分類">
+      <button id="tabTrip" onclick="settingTab(false)">${ic('route')}行程偏好</button>
+      <button id="tabMeal" onclick="settingTab(true)">${ic('food')}美食偏好</button>
+    </div>
+    <div id="prefScroll">
+      <section id="tripForm">
+        <div class="pairFields"><div><label for="day">旅遊日期</label><input type="date" id="day" value="${cfg.date}"></div>
+         <div><label for="area">行政區</label><select id="area">${opts(districts,districts.indexOf(cfg.d))}</select></div></div>
+        ${food?'':`<label class="toggleRow"><span>${ic('locate')}從目前位置出發</span><input type="checkbox" role="switch" id="geoOpt" ${originFix||locating?'checked':''}></label>
+        <small id="fixHint" ${originFix||locating?'':'hidden'}>${originFix?'沿用上次定位，可在「路線」更新。':'套用後定位一次，先到距離最近的推薦景點。'}</small>`}
+        <div class="prefLine countLine"><b>安排景點</b>
+          <div class="stepper"><button id="minusOne" aria-label="減少一站" onclick="setStops(-1)">−</button>
+          <output id="amount" role="status"></output><button id="plusOne" aria-label="增加一站" onclick="setStops(1)">＋</button></div>
+        </div>
+        <div class="prefsSection"><div class="prefLine"><b>景點類型</b><small>可複選，點分數調整喜好</small></div>
+        <div id="weights"></div></div>
+        <div class="prefsSection"><div id="alpha" class="prefLine"></div>
+          <input type="range" aria-label="個人興趣比重" id="mix" min="0" max="10" value="${Math.round(cfg.a*10)}" oninput="mixText()"></div>
+      </section>
+      <section id="mealForm" hidden>
+        <div class="prefLine"><b id="eat">美食分類</b><small id="kindCount"></small></div>
+        <div id="kinds" class="mealOptions"></div>
+        <button class="mealMore" id="moreMeals" aria-controls="kinds" onclick="expandMeals(false)"></button>
+        <div class="prefsSection">
+          <b>每人預算（NT$）</b>
+          <div class="priceFields"><select aria-label="每人預算下限" id="lo">${opts(prices,prices.indexOf(cfg.lo))}</select><span>至</span><select aria-label="每人預算上限" id="hi">${opts([...prices.slice(0,-1),'2000+'],prices.indexOf(cfg.hi))}</select></div>
+          <label class="toggleRow"><span>只推薦臺北市餐廳</span><input type="checkbox" role="switch" id="local" ${cfg.local?'checked':''}></label>
+        </div>
+      </section>
+    </div>
+    <div class="prefFoot"><p id="err" role="alert"></p><button class="primary" onclick="apply()">套用設定</button></div>`);
+  if($('geoOpt'))$('geoOpt').onchange=()=>{$('fixHint').hidden=!$('geoOpt').checked};
+  setStops(0);weights();mixText();kindsUI();settingTab(food);
+}
+function setStops(delta){
+  draft.n=Math.max(1,Math.min(20,draft.n+delta));
+  $('amount').textContent=draft.n+' 站';$('minusOne').disabled=draft.n===1;$('plusOne').disabled=draft.n===20;
+}
+function mixText(){
+  const x=+$('mix').value*10;
+  $('alpha').innerHTML='<span>個人興趣 <b>'+x+'%</b></span><span>熱門度 <b>'+(100-x)+'%</b></span>';
+  $('mix').style.setProperty('--portion',x+'%');
+  $('mix').setAttribute('aria-valuetext','個人興趣 '+x+'%，熱門度 '+(100-x)+'%')
+}
+function weights(){
+  $('weights').innerHTML=cats.map((c,i)=>`<div class="interest">
+    <button type="button" id="interest${i}" onclick="setRating(${i},draft.w[${i}]?0:+$('rating${i}').value)">${esc(c)}</button>
+    <div class="score" hidden><select id="rating${i}" aria-label="${esc(c)}興趣程度，最高 5 分" onchange="setRating(${i},+this.value)">
+      ${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===(draft.w[i]||3)?'selected':''}>${n} 分</option>`).join('')}
+    </select></div></div>`).join('');
+  draft.w.forEach((n,i)=>setRating(i,n))
+}
+function setRating(i,n){
+  draft.w[i]=n;
+  const toggle=$('interest'+i),score=$('rating'+i);
+  toggle.setAttribute('aria-pressed',String(n>0));
+  toggle.parentElement.classList.toggle('active',n>0);
+  score.parentElement.hidden=!n;
+  if(n){score.value=String(n);$('err').textContent=''}
+}
+function mealList(inCity){
+  const selected=inCity?pendingTypes:draft.k;
+  const expanded=inCity?allDistrictMeals:allMeals;
+  const box=$(inCity?'dishPicker':'kinds'),more=$(inCity?'moreCityMeals':'moreMeals');
+  const options=inCity?cuisineOptions:[...cuisineOptions,...kinds.filter(k=>!cuisineOptions.includes(k))];
+  const shown=expanded?options:options.filter((k,i)=>i<5||selected.includes(k));
+  const switcher=inCity?'toggleDish':'toggleKind';
+  box.innerHTML='<button aria-pressed="'+(!selected.length)+'" onclick="clearMeals('+inCity+')">不限</button>'+shown.map(k=>{
+    const i=(inCity?cuisineOptions:kinds).indexOf(k);
+    return `<button data-ix="${i}" aria-pressed="${selected.includes(k)}" onclick="${switcher}(${i})">${esc(k)}</button>`
+  }).join('');
+  more.hidden=!expanded&&shown.length===options.length;
+  more.setAttribute('aria-expanded',String(expanded));
+  more.textContent=expanded?'收合分類':'查看更多（還有 '+(options.length-shown.length)+' 種）';
+  $(inCity?'cityKindCount':'kindCount').textContent=selected.length?'已選 '+selected.length+' 種':'可複選';
+}
+function clearMeals(inCity){
+  if(inCity){pendingTypes=[];showTypes()}else{draft.k=[];kindsUI()}
+  $(inCity?'dishPicker':'kinds').firstElementChild.focus({preventScroll:true})
+}
+function expandMeals(inCity){
+  const scroll=$('prefScroll');
+  if(inCity){allDistrictMeals=!allDistrictMeals;showTypes()}else{allMeals=!allMeals;kindsUI()}
+  if(!(inCity?allDistrictMeals:allMeals))scroll.scrollTop=0
+}
+function kindsUI(){mealList(false)}
+function toggleKind(i){
+  const k=kinds[i];draft.k=draft.k.includes(k)?draft.k.filter(x=>x!==k):draft.k.concat(k);kindsUI();
+  $('kinds').querySelector('[data-ix="'+i+'"]')?.focus({preventScroll:true})
+}
+function apply(){
+  if(!draft.w.some(Boolean)||!$('day').value){settingTab(false);$('err').textContent='請選擇日期及至少一種景點類型。';return}
+  if(+$('lo').value>+$('hi').value){settingTab(true);$('err').textContent='預算下限不得高於上限。';return}
+cfg={...draft,d:districts[$('area').value],date:$('day').value,a:$('mix').value/10,n:draft.n,lo:prices[$('lo').value],hi:prices[$('hi').value],local:$('local').checked};const opt=$('geoOpt'),request=opt&&opt.checked&&!originFix&&!locating;
 if(opt&&!opt.checked)resetLocation();
 closeM();rank();
 if(request&&trip.length){
@@ -1004,7 +1174,7 @@ function nearbyForm(){
   return `<div class="tools"><select aria-label="附近景點" onchange="near=+this.value;limit=9;foodList()" ${trip.length?'':'hidden'}>${opts(trip.map(p=>p[0]),near)}</select>
   <input placeholder="搜尋餐廳或料理" type="search" aria-label="搜尋景點附近餐廳" oninput="query=this.value;limit=9;foodList()">
   ${btn(ic('tune')+' 周邊篩選','settings(true)')}</div>
-  <p class="sub">${esc(cfg.d)}　·　${esc(cfg.k.join('、')||'不限類別')}　·　NT$ ${cfg.lo}–${cfg.hi}${cfg.hi===2000?'+':''}</p>`;
+  <p class="sub">${esc(cfg.d)}　·　${esc(cfg.k.length>3?'已選 '+cfg.k.length+' 種料理':cfg.k.join('、')||'不限類別')}　·　NT$ ${cfg.lo}–${cfg.hi}${cfg.hi===2000?'+':''}</p>`;
 }
 function pickOptions(values,chosen,placeholder){
   return `<option value="">${placeholder}</option>`+values.map(v=>`<option value="${esc(v)}" ${v===chosen?'selected':''}>${esc(v)}</option>`).join('');
@@ -1031,18 +1201,20 @@ function setBudget(field,value){
   refreshArea()
 }
 function chooseTypes(){
-  pendingTypes=zone.types.slice();
-  modal('料理類別',`<div class="row"><small>符合任一所選類別即可</small><button class="linkReset" onclick="pendingTypes=[];showTypes()">清除選擇</button></div><div id="dishPicker" class="dishPicker"></div><div id="dishDialogFooter"><button class="primary" onclick="commitTypes()" id="confirmKinds">套用</button></div>`);
+  pendingTypes=zone.types.slice();allDistrictMeals=false;
+  prefDialog('料理類別',`<div id="prefScroll"><div class="prefLine"><small id="cityKindCount"></small><button class="linkReset" onclick="clearMeals(true)">清除選擇</button></div><div id="dishPicker" class="mealOptions"></div>
+  <button class="mealMore" id="moreCityMeals" aria-controls="dishPicker" onclick="expandMeals(true)"></button></div>
+  <div class="prefFoot"><button class="primary" onclick="commitTypes()" id="confirmKinds">套用</button></div>`);
   showTypes()
 }
 function showTypes(){
-  $('dishPicker').innerHTML=cuisineOptions.map((k,i)=>`<button aria-pressed="${pendingTypes.includes(k)}" onclick="toggleDish(${i})">${esc(k)}</button>`).join('');
-  $('confirmKinds').textContent=pendingTypes.length?'套用 '+pendingTypes.length+' 種料理':'不限料理類別';
+  mealList(true);
+  $('confirmKinds').textContent=pendingTypes.length?'套用 '+pendingTypes.length+' 種料理':'套用不限類別'
 }
 function toggleDish(i){
   const k=cuisineOptions[i];
   pendingTypes=pendingTypes.includes(k)?pendingTypes.filter(c=>c!==k):pendingTypes.concat(k);
-  showTypes();$('dishPicker').children[i].focus({preventScroll:true});
+  showTypes();$('dishPicker').querySelector('[data-ix="'+i+'"]')?.focus({preventScroll:true})
 }
 function commitTypes(){zone.types=pendingTypes.slice();closeM();refreshArea()}
 function removeType(i){zone.types.splice(i,1);refreshArea()}
