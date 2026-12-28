@@ -1124,6 +1124,208 @@ dialog.prefBox .pairFields .dateControl input:is(#day,#journey){
  .scenicSummary{font-size:13px;margin-bottom:10px}.scenicSummary b{font-size:15px}
 }
 @media(max-width:374px){.scenicCard{grid-template-columns:minmax(90px,32%) minmax(0,1fr)}.scenicText h3{font-size:16px}.scenicActions{padding:8px}.scenicMeta{gap:5px}}
+
+/* Compact app presentation: card is the action, no repeated thumbnail or detail buttons. */
+#view>.row{grid-template-rows:auto;align-items:center;row-gap:0;margin-bottom:19px}
+#view>.row h2{grid-column:1;line-height:1.25}
+.scenicJourney{list-style:none;display:grid;gap:12px;margin:0 0 18px;padding:0}
+.scenicJourney li{min-width:0}
+.spotCard{
+ display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:16px;
+ width:100%;min-height:92px;padding:15px 19px;background:#fff;border:1px solid #e1e8e1;border-radius:17px;
+}
+.spotIcon{flex:0 0 50px;width:50px;height:50px;border-radius:14px;background:#e3efe8;color:#28715c;display:grid;place-items:center}
+.spotIcon .i{width:27px;height:27px;stroke-width:1.65}
+.spotIcon.palette,.spotIcon.store{background:#fbefdc;color:#a26b39}
+.spotIcon.monitor,.spotIcon.train{background:#e6eef6;color:#47789d}
+.spotIcon.building,.spotIcon.shopping{background:#ede9f6;color:#77709f}
+.spotIcon.tree{background:#e5f1de;color:#507d3f}
+.spotText{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.spotText strong{font-size:19px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.spotText .star{font-size:14px;color:#976b30}
+.spotCard>.i,.compactMeal>.i,.foodRouteStop>.i{flex:none;width:19px;height:19px;color:#7a9489}
+.detailActions{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0}
+.detailActions button{flex:1;min-height:46px}
+.detailActions .primary{color:#fff}
+.mealDetailTime{display:flex;gap:12px;align-items:center;margin:0 0 10px}
+.mealDetailTime b{font-variant-numeric:tabular-nums;color:var(--green)}
+/* Keep the distinctive food timeline, bold time and meal/category tag. */
+.foodRecommendation{max-width:850px;margin:0 auto}
+.foodRecommendation .visit{padding-bottom:13px;grid-template-columns:75px minmax(0,1fr);isolation:isolate}
+.foodRecommendation .hour{padding-top:23px;font-size:16px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.foodRecommendation .hour:before{top:34px;bottom:-34px;left:57px;z-index:-1}
+.foodRecommendation .hour:after{top:26px;left:51px}
+.foodRecommendation .visit.last .hour:before,.foodRecommendation .visit:last-of-type .hour:before{display:none}
+.compactMeal,.extra .compactMeal{
+ display:flex;align-items:center;justify-content:space-between;gap:13px;text-align:left;min-width:0;width:100%;
+ min-height:91px;padding:15px 19px;cursor:pointer;border-radius:17px;box-shadow:none
+}
+.mealWords{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;flex:1}
+.mealWords .kind{font-size:14px;font-weight:750;line-height:1.5}
+.mealWords strong{font-size:19px;font-weight:750;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.foodRouteButton{margin:6px 0 0}
+.foodRecommendation .missing{margin-left:75px}
+.foodRouting{display:grid;grid-template-columns:minmax(0,0.72fr) minmax(0,1.4fr);gap:22px;align-items:start}
+.foodRouting .foodMap{min-width:0}
+.foodRouting .foodMap #map{height:clamp(365px,62vh,620px)}
+.foodRouteStop{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;background:transparent;border:0;border-radius:0;text-align:left;padding:14px 2px;min-height:65px}
+.foodRouteStop time{color:#14665a;font-weight:800;font-variant-numeric:tabular-nums;flex:none;white-space:nowrap;font-size:15px}
+.foodRouteStop>span:not(.geoDot){flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.foodRouteStop strong{line-height:1.4;font-size:16px;white-space:normal;overflow-wrap:anywhere}
+.routeTag{font-size:13px;color:#527268;font-weight:500}
+.foodLegs{padding:12px 16px}
+.foodLegs .leg{font-size:13px;border-left:2px solid #ccdcd4;margin-left:22px;padding:2px 0 2px 13px;color:#59716d}
+.foodStart{border-bottom:1px solid var(--line)}
+.foodStart .geoDot{flex:none;margin:0 12px}
+.foodGeoState{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#e4efe8;color:#265e51;font-size:14px;margin-bottom:14px}
+.foodGeoState span,.foodGeoState div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.foodGeoState button{min-height:40px;padding:7px 10px}
+.foodGeoState.geoWarning{background:#f9eee1;color:#87572c}
+.foodToggle{margin:18px 0 10px}
+.mapbar .mapHelp{padding:8px;min-width:42px}
+.mapbar .mapHelp .i{width:19px;height:19px}
+.leaflet-control-attribution{font-size:10px!important;max-width:95%;white-space:normal}
+@media(min-width:801px){
+ .scenicJourney{max-width:900px;margin-inline:auto}
+ .foodRecommendation{padding:0 10px}
+}
+@media(max-width:800px){
+ .spotCard{padding:12px 14px;gap:12px;min-height:83px;border-radius:15px}
+ .spotText strong{font-size:17px}
+ .spotIcon{width:46px;height:46px;flex-basis:46px}
+ .spotIcon .i{width:25px;height:25px}
+ .foodRecommendation .visit{grid-template-columns:62px minmax(0,1fr)}
+ .foodRecommendation .hour{font-size:14px;padding-top:21px}
+ .foodRecommendation .hour:before{left:46px;top:31px;bottom:-31px}
+ .foodRecommendation .hour:after{left:40px;top:23px}
+ .compactMeal,.extra .compactMeal{min-height:80px;padding:12px 13px;border-radius:15px;gap:9px}
+ .mealWords strong{font-size:16px}
+ .mealWords .kind{font-size:13px}
+ .foodRecommendation .missing{margin-left:62px}
+ .foodRouting{display:flex;flex-direction:column}
+ .foodRouting .foodMap{order:-1}
+ .foodRouting .foodMap #map{height:clamp(270px,43vh,390px)}
+ .foodLegs{padding:9px 12px}
+ .foodRouteStop time{font-size:14px}
+ .foodRouteStop strong{font-size:15px}
+ .foodGeoState{flex-wrap:wrap}
+}
+@media(max-width:374px){
+ .spotCard{padding:10px;gap:9px}
+ .spotIcon{width:42px;height:42px;flex-basis:42px}
+ .spotText strong{font-size:16px}
+ .foodRecommendation .visit{grid-template-columns:56px minmax(0,1fr)}
+ .foodRecommendation .hour{font-size:13px}
+ .foodRecommendation .hour:before{left:42px}
+ .foodRecommendation .hour:after{left:36px}
+ .foodRecommendation .missing{margin-left:56px}
+ .compactMeal,.extra .compactMeal{padding:10px}
+}
+@media(hover:hover){.spotCard:hover,.compactMeal:hover,.foodRouteStop:hover{background:#eff6f0;color:#14665a}}
+
+/* Food itinerary: time above each card, with a continuous left rail. */
+.foodRecommendation .visit {
+  grid-template-columns:minmax(0,1fr);
+  padding:0 0 19px 35px;
+  gap:9px;
+}
+.foodRecommendation .hour {
+  display:flex;align-items:center;min-height:28px;padding:0;
+  font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4;
+}
+.foodRecommendation .hour:before {
+  left:11px;top:14px;bottom:-14px;width:2px;
+}
+.foodRecommendation .hour:after {
+  left:2px;top:4px;width:20px;height:20px;border:2px solid #f6f7f3;
+  box-sizing:border-box;background:#14665a;
+}
+.foodRecommendation .extra .hour:after {background:#93b0a5}
+.foodRecommendation .mealWords strong {font-weight:600}
+.foodRecommendation .missing {margin-left:35px}
+@media(max-width:600px) {
+  .foodRecommendation .visit {padding-left:32px;padding-bottom:17px;gap:8px}
+  .foodRecommendation .hour {font-size:16px;font-weight:600}
+  .foodRecommendation .missing {margin-left:32px}
+}
+
+/* Compact route cards and neutral gray-green section headings. */
+#saved{display:none!important}
+#view>.row .sectionHeading{display:block;font-weight:600;color:#526961;letter-spacing:0;font-size:26px;min-width:0}
+
+
+.sectionHeading{overflow-wrap:anywhere}
+.detailActions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:10px;margin:17px 0}
+.detailActions:empty{display:none}
+.detailActions button,.detailActions button.primary{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;height:48px;min-height:48px;margin:0;padding:0 10px;box-sizing:border-box;font-size:15px;line-height:1.3;border-radius:12px;gap:6px;white-space:nowrap}
+.nearCount{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 0 10px;color:#526961}
+.nearCount h2{margin:0;font-size:26px;font-weight:600;letter-spacing:0;color:#526961}
+.nearCount span{font-size:14px;font-weight:500;color:#657a70;white-space:nowrap}
+.nearCount b{font-size:21px;color:#12665b;font-weight:600}
+.foodRouting{grid-template-columns:minmax(0,0.95fr) minmax(0,1.25fr);gap:20px}
+.foodLegs{background:transparent;box-shadow:none;border:0;padding:0}
+.foodRouteEntry{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:10px}
+.routeOrder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.routeOrder time{font-size:13px;font-weight:600;color:#526961;font-variant-numeric:tabular-nums;white-space:nowrap}
+.routeIndex{display:grid;place-items:center;background:#12665b;color:white;border-radius:50%;width:33px;height:33px;font-size:15px;font-weight:600}
+.foodRouteCard{width:100%;min-width:0;background:#fff;border:1px solid #e5e9e4;border-radius:14px;padding:16px 13px;min-height:76px;gap:10px}
+.foodRouteCard strong{font-size:16px;font-weight:600;line-height:1.45;color:#263b36}
+.foodRouteCard .routeTag{color:#65736e;font-size:13px;font-weight:400;line-height:1.5;overflow-wrap:anywhere}
+.foodRouteCard>.i{width:18px;height:18px;color:#638579}
+.foodLegs .leg{margin:0;padding:7px 0;border:0;display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:#65796f;line-height:1.5}
+.foodLegs .leg::before{content:"";display:block;justify-self:center;height:24px;border-left:2px dotted #adbbb3}
+.foodLegs>.wide{margin-top:15px}
+.foodStart{border:1px solid #e5e9e4;border-radius:12px;background:#fff;margin-bottom:12px;padding:12px}
+@media(max-width:800px){
+ .foodRouting{display:flex;flex-direction:column}
+ #view>.row .sectionHeading{font-size:21px}
+
+
+ .nearCount h2{font-size:21px}
+ .foodRouteEntry,.foodLegs .leg{grid-template-columns:43px minmax(0,1fr);gap:8px}
+ .foodRouteCard{padding:13px 11px;min-height:74px}
+ .foodRouteCard strong{font-size:15px}
+ .foodRouteCard .routeTag{font-size:12.5px}
+ .routeIndex{width:31px;height:31px}
+}
+@media(max-width:360px){#view>.row .sectionHeading,.nearCount h2{font-size:19px}}
+
+/* One shared grid for route stops and connecting legs, including inner text inset. */
+.foodLegs{
+  --stop-rail:48px;
+  --stop-gap:10px;
+  --stop-pad:14px;
+  --stop-height:88px;
+  width:100%;min-width:0;box-sizing:border-box;
+}
+.foodRouteEntry,.foodLegs .leg{
+  grid-template-columns:var(--stop-rail) minmax(0,1fr);
+  gap:var(--stop-gap);
+  width:100%;min-width:0;box-sizing:border-box;
+}
+.foodRouteCard{
+  display:grid;grid-template-columns:minmax(0,1fr) 18px;
+  align-items:center;justify-items:stretch;
+  gap:12px;width:100%;min-width:0;box-sizing:border-box;
+  min-height:var(--stop-height);padding:12px var(--stop-pad);
+  margin:0;text-align:left;
+}
+.foodRouteCard>span:not(.geoDot){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;min-width:0;width:100%;text-align:left}
+.foodRouteCard strong,.foodRouteCard .routeTag{display:block;max-width:100%;text-align:left;letter-spacing:normal;overflow-wrap:anywhere;word-break:normal}
+.foodRouteCard strong{font-size:16px;line-height:1.45;font-weight:600;margin:0}
+.foodRouteCard .routeTag{font-size:13px;line-height:1.45;margin:0;color:#65736e;font-weight:400}
+.foodRouteCard>.i{width:18px;height:18px;justify-self:end;align-self:center;color:#638579}
+.foodLegs .leg{padding:8px 0;margin:0;min-height:38px}
+.foodLegs .leg>span{padding-inline-start:calc(var(--stop-pad) + 1px);padding-inline-end:var(--stop-pad);min-width:0;line-height:1.45;letter-spacing:normal;white-space:normal}
+.foodLegs .leg::before{height:25px}
+.routeOrder{width:100%;gap:5px;text-align:center}
+.routeOrder time{line-height:1.3;letter-spacing:normal}
+@media(max-width:800px){
+ .foodLegs{--stop-rail:43px;--stop-gap:8px;--stop-pad:12px;--stop-height:90px}
+ .foodRouteCard{padding-block:10px;gap:8px}
+ .foodRouteCard strong{font-size:15px;line-height:1.45}
+ .foodRouteCard .routeTag{font-size:12.5px;line-height:1.45}
+}
 </style>
 <header><div class="inline brand"><div class="logo" id="logo"></div><strong>漫遊臺北</strong><em>TAIPEI DAYS</em></div><nav id="nav" aria-label="主選單"></nav><div class="inline"><button id="saved" onclick="go(4)"></button><button id="download"></button></div></header>
 <main><div id="segments"></div><section id="view"></section></main><dialog id="modal"></dialog><script>/*BSD 2-Clause License
@@ -1229,7 +1431,7 @@ function chooseStart(index){resetLocation();start=index;render()}
 function originTools(){
   const active=!!originFix;
   const status=locating?'正在取得位置，請允許瀏覽器使用定位。':geoError||(
-    active?'定位於 '+originFix.time+(originFix.radius==null?'':'，估計誤差約 '+geoKm(originFix.radius/1000))+'。移動後可更新位置。':'只定位一次，不持續追蹤。未定位時可選擇景點出發。');
+    active?'定位於 '+originFix.time+(originFix.radius==null?'':'，估計誤差約 '+geoKm(originFix.radius/1000))+'。移動後可更新位置。':'');
   const startChoice=active?
     '<span class="geoCurrent">'+ic('locate')+'目前位置</span>':
     '<label for="startAt">起點</label><select aria-label="起點" id="startAt" onchange="chooseStart(+this.value)">'+opts(trip.map(p=>p[0]),start)+'</select>';
@@ -1392,11 +1594,11 @@ if(request&&trip.length){
   go(tab===4?0:tab)
 }
 }
-const empty=(s,b='調整設定',f='settings()')=>`<div class="panel empty"><p>${s}</p>${btn(b,f,'primary')}</div>`,title=(s,d,b='')=>`<div class="row"><div><h2>${s}</h2><div class="sub">${d}</div></div>${b}</div>`,rating=p=>p[6]?'★ '+Number(p[6]).toFixed(1):'未評分';
+const empty=(s,b='調整設定',f='settings()')=>`<div class="panel empty"><p>${s}</p>${btn(b,f,'primary')}</div>`,title=(s,d,b='')=>`<div class="row"><div><h2 class="sectionHeading">${esc(s)}</h2></div>${b}</div>`,rating=p=>p[6]?'★ '+Number(p[6]).toFixed(1):'未評分';
 function go(i){if(locating&&i!==2){++fixId;clearTimeout(fixTimeout);locating=false}tab=i;limit=9;query='';render();window.scrollTo(0,0)}
 function like(i){likes=likes.includes(i)?likes.filter(x=>x!==i):likes.concat(i);render()}
 function cards(list){return '<div class="grid">'+list.map((p,i)=>`<article>${art(p)}<div class="stamp">${tab===4?'SAVED':String(i+1).padStart(2,'0')}</div><button aria-label="收藏${esc(p[0])}" onclick="like(${p.id})" class="heart ${likes.includes(p.id)?'liked':''}">${ic('heart')}</button><div class="body"><div class="row"><span class="muted">${ic('pin')} ${p[1]}</span><span class="star">${rating(p)}</span></div><h3>${esc(p[0]).replaceAll('_',' · ')}</h3><div>${p[4].split('、').slice(0,3).map(c=>'<span class="tag">'+c+'</span>').join('')}</div><div class="row">${trip.includes(p)?btn(ic('food')+'附近美食', "near="+trip.indexOf(p)+";switchFood('nearby')" ):google(p)}${btn('景點詳情 '+ic('arrow'),'detailsP('+p.id+')','primary')}</div></div></article>`).join('')+'</div>'}
-function detailsP(i){let p=places[i];modal(esc(p[0]),art(p)+`<p><b>${p[1]}　·　${rating(p)}</b>　${(p[5]??0).toLocaleString()} 則評論</p><p>${esc(p[7])}</p><p>開放時間　${esc(p[9]||'未提供')}</p><p>門票　${esc(p[8]||'未提供')}</p><p>電話　${esc(+p[10]>0?p[10]:'未提供')}</p>${google(p)}<label>附近捷運出口</label>${metro.slice().sort((a,b)=>distance(p,a)-distance(p,b)).slice(0,3).map(x=>`<p class="row"><span>${esc(x[0])}<br><small>無障礙　${esc(x[1]||'未提供')}</small></span><b>${Math.round(1000*distance(p,x))} m</b></p>`).join('')}<details><summary>推薦分數明細</summary>興趣符合度 ${p.fit.toFixed(3)}　熱門度 ${p.hot?.toFixed(3)??'無資料'}<p>綜合分數 ${p.score.toFixed(3)}，興趣權重 ${Math.round(cfg.a*100)}%。熱門度以全體評論數加一取自然對數，再做 Min-Max 正規化。</p></details>`)}
+function detailsP(i){let p=places[i];modal(esc(nameOf(p)),`<p><b>${p[1]}　·　${rating(p)}</b>　${(p[5]??0).toLocaleString()} 則評論</p><p>${esc(p[7])}</p><p>開放時間　${esc(p[9]||'未提供')}</p><p>門票　${esc(p[8]||'未提供')}</p><p>電話　${esc(+p[10]>0?p[10]:'未提供')}</p>${google(p)}<div class="detailActions">${trip.includes(p)?btn(ic('food')+' 附近美食','nearFromDetails('+i+')','primary'):''}</div><label>附近捷運出口</label>${metro.slice().sort((a,b)=>distance(p,a)-distance(p,b)).slice(0,3).map(x=>`<p class="row"><span>${esc(x[0])}<br><small>無障礙　${esc(x[1]||'未提供')}</small></span><b>${Math.round(1000*distance(p,x))} m</b></p>`).join('')}<details><summary>推薦分數明細</summary>興趣符合度 ${p.fit.toFixed(3)}　熱門度 ${p.hot?.toFixed(3)??'無資料'}<p>綜合分數 ${p.score.toFixed(3)}，興趣權重 ${Math.round(cfg.a*100)}%。熱門度以全體評論數加一取自然對數，再做 Min-Max 正規化。</p></details>`)}
 // 行政區找美食只使用餐廳資料，與景點清單、行程排序和景點周邊搜尋分開。
 const taipeiDistricts=['中正區','大同區','中山區','松山區','大安區','萬華區','信義區','士林區','北投區','內湖區','南港區','文山區'];
 const latinDistrict=['Zhongzheng','Datong','Zhongshan','Songshan','Daan','Wanhua','Xinyi','Shilin','Beitou','Neihu','Nangang','Wenshan'];
@@ -1423,21 +1625,23 @@ function nearbyForm(){
   return `<div class="tools"><select aria-label="附近景點" onchange="near=+this.value;limit=9;foodList()" ${trip.length?'':'hidden'}>${opts(trip.map(p=>p[0]),near)}</select>
   <input placeholder="搜尋餐廳或料理" type="search" aria-label="搜尋景點附近餐廳" oninput="query=this.value;limit=9;foodList()">
   ${btn(ic('tune')+' 周邊篩選','settings(true)')}</div>
-  <p class="sub">${esc(cfg.d)}　·　${esc(cfg.k.length>3?'已選 '+cfg.k.length+' 種料理':cfg.k.join('、')||'不限類別')}　·　NT$ ${cfg.lo}–${cfg.hi}${cfg.hi===2000?'+':''}</p>`;
+`;
 }
 function foodList(){if(!trip.length)return;if(!trip[near])near=0;let p=trip[near];let list=foods.filter(f=>{let a=f[5].match(/\d+/g).map(Number),hi=f[5].includes('>')?Infinity:a.at(-1);return (!cfg.local||/[臺台]北市|Taipei City/i.test(f[1]))&&(cfg.d===districts[0]||readBorough(shopAddress(f))===cfg.d)&&(!cfg.k.length||cfg.k.includes(f[4]))&&hi>=cfg.lo&&(cfg.hi===2000||a[0]<=cfg.hi)&&(!query||(f[0]+f[4]).toLowerCase().includes(query.toLowerCase()))});
 list.sort((a,b)=>(p?distance(p,a)-distance(p,b):0)||b[6]-a[6]);let nearby=p?list.filter(f=>distance(p,f)<=1):[];if(nearby.length)list=nearby;
-$('eats').innerHTML=!list.length?empty('找不到符合條件的餐廳，請調整關鍵字、美食分類或預算。','修改條件','settings(true)'):`<small>${p?nearby.length?'步行前請確認路線 · 直線 1 公里內':'1 公里內沒有符合的餐廳，已依距離擴大搜尋':'沒有符合的景點，依評分排列'}　·　${list.length} 間</small><div class="grid">${list.slice(0,limit).map(f=>`<article><div class="body"><div class="row"><span class="foodmark">${ic('food')}　${esc(f[4])}</span><span class="star">${rating(f)}</span></div><h3>${esc(f[0])}</h3><div class="price">NT$ ${esc(f[5])} ${p?'　·　'+distance(p,f).toFixed(2)+' km':''}</div><small>${esc(shopAddress(f))}</small><div class="row">${btn('營業資訊','detailsF('+foods.indexOf(f)+')')}${google([f[0],shopAddress(f)])}</div></div></article>`).join('')}</div>${list.length>limit?btn('查看更多餐廳','limit+=9;foodList()','wide'):''}`}
+$('eats').innerHTML='<div class="nearCount"><h2>附近美食</h2><span><b>'+list.length+'</b> 間餐廳</span></div>'+(!list.length?empty('找不到符合條件的餐廳，請調整關鍵字、美食分類或預算。','修改條件','settings(true)'):`<div class="grid">${list.slice(0,limit).map(f=>`<article><div class="body"><div class="row"><span class="foodmark">${ic('food')}　${esc(f[4])}</span><span class="star">${rating(f)}</span></div><h3>${esc(f[0])}</h3><div class="price">NT$ ${esc(f[5])} ${p?'　·　'+distance(p,f).toFixed(2)+' km':''}</div><small>${esc(shopAddress(f))}</small><div class="row">${btn('營業資訊','detailsF('+foods.indexOf(f)+')')}${google([f[0],shopAddress(f)])}</div></div></article>`).join('')}</div>${list.length>limit?btn('查看更多餐廳','limit+=9;foodList()','wide'):''}`)}
 function detailsF(i){let f=foods[i],s=shopData[i];
   const exit=metro.reduce((best,x)=>distance(f,x)<distance(f,best)?x:best);
   const meters=Math.round(1000*distance(f,exit));
 modal(esc(f[0]),`<p>${esc(f[4])}　·　${esc(s.label)}　·　${rating(f)}</p><p>${esc(s.address)}</p><label>營業時間</label><p>${esc(f[7])}</p><p>電話　${esc(f[8]||'未提供')}</p>${google([f[0],s.address])}${meters<=1500?'<div class="restaurantDetails"><b>附近捷運出口</b><small>'+esc(exit[0])+'　·　直線約 '+meters+' 公尺</small></div>':''}`)}
-function routeUI(){let {t,total,orig,nn,approach}=sortRoute();return title('我的路線',t.length+' 站　·　直線總距離 '+total.toFixed(2)+' km',btn(ic('save')+' 下載','downloadTrip()'))+`${originTools()}<div class="split"><div class="panel">${geoStop()}${t.map((p,i)=>`<button id="stop${i}" class="stop"><span class="num">${i+1}</span><div><b>${esc(p[0])}</b><br><small>${i?'距上一站 '+distance(t[i-1],p).toFixed(2)+' km':originFix?'距定位起點 '+geoKm(approach):'行程起點'}　·　${p[1]}</small></div></button>`).join('')}</div><div><div class="row mapbar"><button id="fitAll">全程範圍</button><button id="mapMode">切換示意圖</button></div><div id="map"></div><small id="mapStatus" aria-live="polite"></small><small>以景點座標連線示意，實際交通距離請查閱地圖。</small>${compare(orig,total)}</div></div>`}
-function drawMap(sequence){
+function routeUI(){let {t,total,orig,nn,approach}=sortRoute();return title('我的路線',t.length+' 站　·　直線總距離 '+total.toFixed(2)+' km',btn(ic('save')+' 下載','downloadTrip()'))+`${originTools()}<div class="split"><div class="panel">${geoStop()}${t.map((p,i)=>`<button id="stop${i}" class="stop"><span class="num">${i+1}</span><div><b>${esc(p[0])}</b><br><small>${i?'距上一站 '+distance(t[i-1],p).toFixed(2)+' km':originFix?'距定位起點 '+geoKm(approach):'行程起點'}　·　${p[1]}</small></div></button>`).join('')}</div><div><div class="row mapbar"><button id="fitAll">全程範圍</button><button id="mapMode">切換示意圖</button><button class="mapHelp" aria-label="地圖與距離說明" onclick="mapExplanation()">${ic('info')}</button></div><div id="map"></div><small id="mapStatus" aria-live="polite"></small>${compare(orig,total)}</div></div>`}
+function drawMap(sequence,foodStart=null){
  const el=$('map'), t=sequence||sortRoute().t,pos=t.map(p=>[p[2],p[3]]);
- const fix=sequence?null:originFix,home=fix?[fix[2],fix[3]]:null,allPos=home?[home,...pos]:pos;
+ const fix=sequence?foodStart:originFix,home=fix?[fix[2],fix[3]]:null,allPos=home?[home,...pos]:pos;
  const map=mapObj=L.map(el,{minZoom:home?0:8,maxZoom:18,zoomAnimation:false,zoomSnap:home?0.25:1,scrollWheelZoom:false,attributionControl:false});
  const status=$('mapStatus'),toggle=$('mapMode');
+ const attribution=L.control.attribution({prefix:false,position:'bottomright'}).addTo(map);
+ const credit='臺灣通用電子地圖 © 內政部國土測繪中心';
  function fit(){if(allPos.length===1)map.setView(pos[0],15);else map.fitBounds(allPos,{padding:home?[26,31]:[42,45],maxZoom:16,animate:false})}
  fit();
  L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
@@ -1459,8 +1663,9 @@ function drawMap(sequence){
  if(home){
    L.polyline([home,pos[0]],{color:'white',weight:7}).addTo(map);
    L.polyline([home,pos[0]],{color:'#1565c0',weight:4,dashArray:'7 7'}).addTo(map);
-   const marker=L.marker(home,{title:'定位起點',alt:'定位起點',zIndexOffset:1000,icon:L.divIcon({className:'originMarker',iconSize:[18,18],html:'<span class="geoDot"></span>'})})
+   const marker=L.marker(home,{title:'目前位置',alt:'目前位置',zIndexOffset:1000,icon:L.divIcon({className:'originMarker',iconSize:[18,18],html:'<span class="geoDot"></span>'})})
      .bindPopup('<b>定位起點</b><br>距第一站 '+geoKm(distance(fix,t[0]))).addTo(map);
+   if(fix.radius!=null&&fix.radius>0)L.circle(home,{radius:fix.radius,color:'#2885d7',weight:1,fillColor:'#2885d7',fillOpacity:.08,interactive:false}).addTo(map);
    // Keep the stop number legible when its marker overlaps the location.
    function markOverlap(){
      const onStop=map.latLngToContainerPoint(home).distanceTo(map.latLngToContainerPoint(pos[0]))<14;
@@ -1468,7 +1673,7 @@ function drawMap(sequence){
      marker.setZIndexOffset(onStop?-1000:1000);
    }
    map.on('zoomend',markOverlap);markOverlap();
-   $('focusOrigin').onclick=()=>{map.setView(home,16,{animate:false});marker.openPopup();el.scrollIntoView({block:'nearest'})};
+   if($('focusOrigin'))$('focusOrigin').onclick=()=>{map.setView(home,16,{animate:false});marker.openPopup();el.scrollIntoView({block:'nearest'})};
  }
  pos.forEach((pt,i)=>{
  const p=t[i],marker=L.marker(pt,{title:p[0],icon:L.divIcon({className:'routePin',iconSize:[32,32],html:'<span class="num">'+(i+1)+'</span>'})}).bindPopup('<b>'+esc(p[0])+'</b><br>'+google(p)).addTo(map);
@@ -1478,23 +1683,22 @@ function drawMap(sequence){
  function schematic(msg){
  clearTimeout(timer);const layer=online;online=null;
  if(layer)map.removeLayer(layer);
- local.addTo(map);labels();status.textContent=msg+'示意圖 · 小圓點為捷運出口參考位置';toggle.textContent='載入街道圖'
+ attribution.removeAttribution(credit);local.addTo(map);labels();status.textContent=msg+'示意圖';status.classList.toggle('srOnly',!msg);toggle.textContent='載入街道圖';toggle.title=home?'載入街道圖會向圖資服務請求所在區域的圖磚':''
  }
  function streets(){
  const layer=online=L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}.png',{opacity:0,maxZoom:18,minZoom:8,noWrap:true,keepBuffer:0});
- toggle.textContent='切換示意圖';status.textContent='正在載入臺灣通用電子地圖…';
+ toggle.textContent='切換示意圖';status.textContent='正在載入臺灣通用電子地圖…';status.classList.remove('srOnly');
  function fail(){if(online===layer&&mapObj===map)schematic('街道圖暫時無法載入，已切換為')}
  layer.on('tileerror',fail).on('loading',()=>{clearTimeout(timer);timer=setTimeout(fail,8500)}).on('load',()=>{
  if(online!==layer||mapObj!==map)return;clearTimeout(timer);map.removeLayer(local);layer.setOpacity(1);
- status.textContent='臺灣通用電子地圖 © 內政部國土測繪中心'
+ attribution.addAttribution(credit);status.textContent='';status.classList.add('srOnly')
  });layer.addTo(map)
  }
  map.on('unload',()=>{clearTimeout(timer);online=null});
  toggle.onclick=()=>online?schematic(''):streets();
- if(navigator.onLine&&!home&&!locating)streets();else{
+ if(navigator.onLine&&!home&&!locating&&!foodLocating)streets();else{
    schematic(navigator.onLine?'':'離線');
-   if(locating)status.textContent='定位完成後會更新路線。';
-   else if(home&&navigator.onLine)status.textContent='藍色標記為定位起點，虛線通往第一站。載入街道圖會向國土測繪中心請求此區域的圖磚。'
+   if(locating||foodLocating){status.textContent='定位完成後會更新路線。';status.classList.remove('srOnly')}
  }
 }
 function activities(){let list=events.filter(e=>e[3]<=eventDay&&e[4]>=eventDay&&(eventArea===districts[0]||e[1].includes(eventArea)));return title('藝文日曆',eventDay+'　·　'+eventArea+'　·　'+list.length+' 筆',btn(ic('tune')+' 篩選','eventSettings()'))+(!list.length?empty('內附活動資料在這一天沒有相符結果。','選擇其他日期','eventSettings()'):'<div class="grid">'+list.slice(0,limit).map(e=>`<article><div class="body"><small>${e[3]} 至 ${e[4]}</small><h3>${esc(e[0])}</h3><b>${esc(e[2])}</b><small>${esc(e[1])}</small><details><summary>活動資訊</summary>${esc(e[5]||'票價未提供')}<p>${esc(e[7])}</p></details>${/^https?:/.test(e[6])?'<a target="_blank" rel="noopener" href="'+esc(e[6])+'">活動網站 ↗</a>':''}</div></article>`).join('')+'</div>'+(limit<list.length?btn('查看更多活動','limit+=9;render()','wide'):''))}
@@ -1511,6 +1715,39 @@ const walk=(a,b)=>a&&b?Math.max(5,Math.ceil(distance(a,b)*1.25/4.5*12)*5):0
 const isSpot=p=>p.id!=null, nameOf=p=>p[0].replaceAll('_',' · '),priceOf=p=>'NT$ '+p[5].replace(/(\d)-(\d)/,'$1–$2')
 const sameStore=(a,b)=>a&&b&&(a===b||a[0]===b[0]||(!isSpot(a)&&!isSpot(b)&&a[8]&&a[8]===b[8]&&distance(a,b)<.25))
 let eating={day:cfg.date,area:'',cap:800,types:[]},meals=[],visits=[[],[],[]],timeline=[],tmpFood,foodNotice=''
+let foodFix=null,foodLocating=false,foodGeoError='',foodFixId=0,foodFixTimer;
+const foodApproach=()=>foodFix&&timeline.length?distance(foodFix,timeline[0].p):0
+function foodLocationReset(){++foodFixId;clearTimeout(foodFixTimer);foodFix=null;foodLocating=false;foodGeoError=''}
+function foodRefresh(){if(tab===5||tab===6)render()}
+function cancelFoodFix(){++foodFixId;clearTimeout(foodFixTimer);foodLocating=false;foodRefresh()}
+function clearFoodFix(){foodLocationReset();replan();foodRefresh()}
+function requestFoodFix(){
+ if(foodLocating)return
+ const id=++foodFixId;foodLocating=true;foodGeoError='';foodRefresh()
+ function done(pin,error){
+  if(id!==foodFixId)return
+  ++foodFixId;clearTimeout(foodFixTimer);foodLocating=false;foodFix=pin;foodGeoError=error||''
+  replan();foodNotice=pin?'已依目前位置重新規劃美食行程':'';foodRefresh()
+ }
+ const failed=e=>done(null,({1:'未取得定位權限，已使用原本推薦方式。',2:'無法取得目前位置，已使用原本推薦方式。',3:'定位逾時，已使用原本推薦方式。'})[e?.code]||'定位失敗，已使用原本推薦方式。')
+ if(!window.isSecureContext||!navigator.geolocation)return done(null,'瀏覽器無法安全定位，請使用 HTTPS 網址。')
+ try{
+  foodFixTimer=setTimeout(()=>failed({code:3}),18000)
+  navigator.geolocation.getCurrentPosition(pos=>{
+   if(id!==foodFixId)return
+   const {latitude:lat,longitude:lng,accuracy}=pos.coords||{}
+   if(!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(lng)||Math.abs(lng)>180)return failed({code:2})
+   const fix=['目前位置','',lat,lng];fix.radius=Number.isFinite(accuracy)&&accuracy>=0?accuracy:null
+   done(fix)
+  },failed,{enableHighAccuracy:true,timeout:15000,maximumAge:0})
+ }catch(e){failed({code:e.name==='SecurityError'?1:2})}
+}
+function foodLocationBar(route){
+ if(foodLocating)return '<div class="foodGeoState" role="status">'+ic('locate')+'正在取得位置…'+btn('取消','cancelFoodFix()')+'</div>'
+ if(foodGeoError)return '<div class="foodGeoState geoWarning" role="status">'+esc(foodGeoError)+(route?btn('重試','requestFoodFix()'):'')+'</div>'
+ return route&&foodFix?'<div class="foodGeoState"><span>'+ic('locate')+'目前位置</span><div>'+btn('更新位置','requestFoodFix()')+btn('取消定位','clearFoodFix()')+'</div></div>':''
+}
+
 function spans(p){
  const w=(new Date(eating.day+'T12:00:00').getDay()+6)%7
  const rows=isSpot(p)?openPlaces[p.id]:p[10]
@@ -1535,6 +1772,9 @@ function optionsFor(i){
 }
 function pickMeals(){
  const choices=mealNames.map((_,i)=>optionsFor(i))
+ // Normalize to the closest eligible meal; cap the approach cost so location never
+ // makes skipping whole meals attractive. Preserve all time/budget/category filters.
+ const base=foodFix?Math.min(Infinity,...choices.flat().map(t=>distance(foodFix,t.p))):0
  let states=[{list:[],value:0,last:null}]
  for(let i=0;i<3;i++){
   const next=[]
@@ -1544,7 +1784,8 @@ function pickMeals(){
     let earlier=prev.last
     if(stop&&earlier&&(sameStore(stop.p,earlier.p)||earlier.end+walk(earlier.p,stop.p)>stop.time))continue
     const dist=stop&&earlier?distance(earlier.p,stop.p):0
-    const value=prev.value+(stop?100+stop.p[6]-dist*.78-Math.abs(stop.time-windows[i][1])/100-(i===2&&earlier&&earlier.p[4]===stop.p[4]&&eating.types.length>1?.5:0):0)
+    const approachCost=stop&&!earlier&&foodFix?Math.min(25,Math.max(0,distance(foodFix,stop.p)-base)*.78):0
+    const value=prev.value+(stop?100+stop.p[6]-dist*.78-approachCost-Math.abs(stop.time-windows[i][1])/100-(i===2&&earlier&&earlier.p[4]===stop.p[4]&&eating.types.length>1?.5:0):0)
     if(!winner||winner.value<value)winner={list:prev.list.concat(stop),last:stop||earlier,value}
    }
    if(winner)next.push(winner)
@@ -1600,7 +1841,9 @@ function replan(){
  }
 }
 function alternatives(i){
- return optionsFor(i).filter(t=>!timeline.some(k=>sameStore(t.p,k.p))&&schedule(meals.map((m,j)=>i===j?t:m),visits))
+ const valid=optionsFor(i).filter(t=>!timeline.some(k=>sameStore(t.p,k.p))&&schedule(meals.map((m,j)=>i===j?t:m),visits))
+ if(foodFix){const cost=t=>{const seq=schedule(meals.map((m,j)=>i===j?t:m),visits).map(k=>k.p);return len(seq)+distance(foodFix,seq[0])};valid.sort((a,b)=>cost(a)-cost(b)||b.p[6]-a.p[6])}
+ return valid
 }
 function changeMain(i,index){
  const entry=alternatives(i)[index];if(!entry)return
@@ -1635,9 +1878,10 @@ function setEvent(){if(!$('journey').reportValidity())return;eventDay=$('journey
 function eatSettings(){
  tmpFood={types:eating.types.slice(),more:false}
  prefDialog('美食設定',`<div id="prefScroll">${filters(eating.day,eating.area)}
+ <label class="toggleRow foodToggle"><span>${ic('locate')}從目前位置出發</span><input type="checkbox" role="switch" id="foodGeoOpt" ${foodFix||foodLocating?'checked':''}></label>
  <label for="cap">每人每餐預算上限</label><select id="cap">${opts(budgets.map(budgetText),budgets.indexOf(eating.cap))}</select>
  <div class="prefLine"><label>午、晚餐料理偏好</label><small>可複選</small></div>
- <div id="choices"></div><small>三餐共用預算上限。套用後會依營業時間重新安排行程。</small></div>
+ <div id="choices"></div></div>
  <div class="prefFoot">${btn('規劃美食行程','setMeals()','primary')}</div>`);drawChoices()
 }
 function drawChoices(){
@@ -1648,17 +1892,19 @@ function choose(i){const k=diningTypes[i],a=tmpFood.types;tmpFood.types=!k?[]:a.
 function setMeals(){
  if(!$('journey').reportValidity())return
  eating={day:$('journey').value,area:+$('where').value?areas[$('where').value]:'',cap:budgets[$('cap').value],types:tmpFood.types}
- replan();closeM();go(tab===6?6:5)
+ const opt=$('foodGeoOpt').checked,request=opt&&!foodFix&&!foodLocating;
+ if(!opt)foodLocationReset();
+ replan();closeM();go(tab===6?6:5);if(request)requestFoodFix()
 }
 function compare(a,b){
  const pct=a?(a-b)/a*100:0
  return `<div class="panel compare"><div class="row"><b>路線距離比較</b><span>${pct<-.005?'增加':'減少'} ${a?Math.abs(pct).toFixed(2)+'%':'—'}</span></div>${[['原始推薦',a],['最近鄰居法 ＋ 2-opt',b]].map(([label,v],i)=>`<div class="row metric">${label}<b>${v.toFixed(2)} km</b></div><div class="rail"><div style="width:${100*v/Math.max(.0001,a,b)}%;background:${i?'#087566':'#98aba9'}"></div></div>`).join('')}</div>`
 }
 const mapURL=p=>'https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]
-function profile(p){
+function profile(p,heading=true){
  const spot=isSpot(p),exit=metro.reduce((a,b)=>distance(p,a)<distance(p,b)?a:b)
- return `<div class="profile">${spot?art(p):''}<h3>${esc(nameOf(p))}</h3><b>${rating(p)}　·　${esc(p[1])}　·　${esc(spot?'門票 '+(p[8]||'未提供'):priceOf(p))}</b>
- <p>${esc(p[7]||'地址未提供，請查看地圖定位')}</p><small>${spot?'開放':'營業'}時間</small>${esc(p[9]||'未提供')}
+ return `<div class="profile">${heading?'<h3>'+esc(nameOf(p))+'</h3>':''}<b>${rating(p)}　·　${esc(p[1])}　·　${esc(spot?'門票 '+(p[8]||'未提供'):priceOf(p))}</b>
+ <p>${esc(p[7]||'地址未提供，請查看地圖定位')}</p>${spot?'':'<p>料理類型　'+esc(p[4])+'</p>'}<small>${spot?'開放':'營業'}時間</small>${esc(p[9]||'未提供')}
  <p>電話　${esc(spot?(+p[10]>0?p[10]:'未提供'):p[8]||'未提供')}</p>
  <p>${esc(exit[0])} · ${geoKm(distance(exit,p))}</p>
  <a target="_blank" rel="noopener" href="${mapURL(p)}">Google 地圖 ↗</a></div>`
@@ -1715,78 +1961,94 @@ function addVisit(n){
  if(mode===-1){changeMain(pickI,n);return}
  visits=c.plan.v;timeline=c.plan.line;foodNotice='已加入'+concise(c.p);closeM();render()
 }
-function stopActions(n){
- const t=timeline[n]
- const swap=t.main?btn('換一間','finder('+t.i+',-1)'):btn('移除這一站','closeM();deleteStop('+n+')','removeVisit')
- prefDialog(esc(concise(t.p)),`<div id="prefScroll" class="actionsList">${swap}${btn('查看詳情','info('+n+')')}<a href="${mapURL(t.p)}" target="_blank" rel="noopener">Google 地圖</a></div>`)
+
+function stopActions(n){info(n)}
+function info(n){
+ const t=timeline[n];if(!t)return
+ const tag=t.main?mealNames[t.i]:isSpot(t.p)?'景點':t.p[4]
+ const actions=t.main?btn(ic('compass')+'附近探索','finder('+t.i+',0)','primary')+btn('換一間','finder('+t.i+',-1)'):btn('移除這一站','closeM();deleteStop('+n+')','removeVisit')
+ prefDialog(esc(concise(t.p)),`<div id="prefScroll"><div class="mealDetailTime"><span class="kind">${esc(tag)}</span><b>${showTime(t.time)}–${showTime(t.end)}</b></div>${profile(t.p,false)}<div class="detailActions">${actions}</div></div>`)
 }
-function info(n){modal(showTime(timeline[n].time)+' · '+(timeline[n].main?mealNames[timeline[n].i]:isSpot(timeline[n].p)?'景點':timeline[n].p[4]),profile(timeline[n].p))}
 function concise(p){
  const full=nameOf(p)
  return full.length>23?full.split(/(?:[|｜]| \(| \/| ONE BANG ONE BREAKFAST)/)[0].trim()||full:full
 }
+
 function mealCard(t,n){
- const p=t.p,i=t.i,tag=t.main?mealNames[i]:isSpot(p)?'景點':p[4]
- return `<div class="visit ${t.main?'mainMeal':'extra'}"><div class="hour">${showTime(t.time)}</div><div class="mealBody" onclick="if(!event.target.closest('button,a'))info(${n})">
- <div class="row"><span class="kind">${esc(tag)}</span><button class="moreStop" aria-label="${esc(tag)}更多操作" aria-haspopup="dialog" onclick="stopActions(${n})">⋯</button></div>
- <button class="nameBtn" onclick="info(${n})" aria-label="查看${esc(nameOf(p))}詳情"><span>${esc(concise(p))}</span></button>
- <div class="mealMeta">${rating(p)} · ${esc(p[1])}${isSpot(p)?' · 停留 60 分鐘':' · '+esc(priceOf(p))}${t.main&&i!==0?'<span class="dishKind"> · '+esc(p[4])+'</span>':''}</div>
- ${t.main?`<div class="around">${btn(ic('compass')+'附近探索','finder('+i+',0)')}</div>`:''}</div></div>`
+ const p=t.p,tag=t.main?mealNames[t.i]:isSpot(p)?'景點':p[4]
+ return `<div class="visit ${t.main?'mainMeal':'extra'} ${n===timeline.length-1?'last':''}"><div class="hour">${showTime(t.time)}</div>
+ <button class="mealBody compactMeal" onclick="info(${n})" aria-label="查看${esc(nameOf(p))}"><span class="mealWords"><span class="kind">${esc(tag)}</span><strong>${esc(concise(p))}</strong></span>${ic('chevron')}</button></div>`
 }
 function routeStop(t,i){
- const tag=t.main?mealNames[t.i]:isSpot(t.p)?'景點':t.p[4]
- return `<div class="routeItem"><button id="stop${i}" class="stop"><span class="num">${i+1}</span><div><small>${showTime(t.time)}–${showTime(t.end)}　·　${esc(tag)}</small><b>${esc(concise(t.p))}</b></div></button>${btn('詳情','info('+i+')','minor')}</div>${timeline[i+1]?'<div class="leg">'+geoKm(distance(t.p,timeline[i+1].p))+'　·　步行約 '+walk(t.p,timeline[i+1].p)+' 分鐘</div>':''}`
+ const p=t.p,spot=isSpot(p)
+ const meta=[rating(p),spot?'景點':p[4],spot?'':priceOf(p)].filter(Boolean).map(esc).join(' · ')
+ return `<div class="foodRouteEntry"><div class="routeOrder"><time>${showTime(t.time)}</time><span class="routeIndex">${i+1}</span></div><button class="foodRouteStop foodRouteCard" onclick="info(${i})" aria-label="查看${esc(nameOf(p))}"><span><strong>${esc(concise(p))}</strong><span class="routeTag">${meta}</span></span>${ic('chevron')}</button></div>${timeline[i+1]?'<div class="leg"><span>'+geoKm(distance(p,timeline[i+1].p))+'　·　步行約 '+walk(p,timeline[i+1].p)+' 分鐘</span></div>':''}`
 }
+
 function dining(route){
  const seq=timeline.map(t=>t.p)
- const summary=title(route?'美食路線':'一日三餐',eating.day+' · '+(eating.area||'不限區域')+' · '+(route?seq.length+' 站 · '+len(seq).toFixed(2)+' km':budgetText(eating.cap)+(eating.cap?' 以內':'')),btn(ic('tune')+' 美食設定','eatSettings()','primary'))
- const map=seq.length?`<div class="foodMap"><div class="row mapbar"><button id="fitAll">全程範圍</button><button id="mapMode">切換示意圖</button></div><div id="map"></div><small id="mapStatus" aria-live="polite"></small>
- <small>依座標計算直線距離，步行時間為估算。出發前請再確認營業時間。</small>${route?'':btn('查看美食路線 '+ic('arrow'),'go(6)','wide')}</div>`:''
- const cards=mealNames.map((m,i)=>meals[i]?timeline.map((t,n)=>t.i===i?mealCard(t,n):'').join(''):`<div class="missing"><b>${m}</b><p>目前沒有符合預算和時段的店家，試試其他區域或放寬篩選。</p>${btn('調整條件','eatSettings()','minor')}</div>`).join('')
- const body=route?(seq.length?'<div class="panel legs">'+timeline.map(routeStop).join('')+btn('調整餐點與景點','go(5)','wide')+'</div>':empty('目前沒有可以安排的餐點。','調整美食設定','eatSettings()')):`<div><div role="status" class="notice">${esc(foodNotice)}</div>${cards}<small>時間依營業時段與預估步行時間安排，以店家當日公告為準。</small>${seq.length?btn('查看美食路線 '+ic('arrow'),'go(6)','wide mobileRoute'):''}</div>`
- return summary+`<div class="itinerary ${route?'routing':'suggest'}">${body}${map}</div>`
+ const summary=title(route?'美食路線':'一日三餐','',btn(ic('tune')+' 美食設定','eatSettings()','primary'))+foodLocationBar(route)
+ const routeButton=btn('查看美食路線 '+ic('arrow'),'go(6)','wide foodRouteButton')
+ if(!route){
+  const cards=mealNames.map((m,i)=>meals[i]?timeline.map((t,n)=>t.i===i?mealCard(t,n):'').join(''):`<div class="missing"><b>${m}</b><p>沒有符合時段及預算的店家。</p>${btn('調整條件','eatSettings()','minor')}</div>`).join('')
+  return summary+'<div class="foodRecommendation"><div role="status" class="notice">'+esc(foodNotice)+'</div>'+cards+(seq.length?routeButton:'')+'</div>'
+ }
+ if(!seq.length)return summary+empty('目前沒有可以安排的餐點。','調整美食設定','eatSettings()')
+ const origin=foodFix?`<button class="foodRouteStop foodStart" id="focusOrigin"><span class="geoDot"></span><span><strong>目前位置</strong><span class="routeTag">距第一站 ${geoKm(foodApproach())}</span></span>${ic('chevron')}</button>`:''
+ const body='<div class="panel legs foodLegs">'+origin+timeline.map(routeStop).join('')+btn('調整餐點與景點','go(5)','wide')+'</div>'
+ const map=`<div class="foodMap"><div class="row mapbar"><button id="fitAll">全程範圍</button><button id="mapMode">切換示意圖</button><button class="mapHelp" aria-label="地圖與距離說明" onclick="mapExplanation()">${ic('info')}</button></div><div id="map"></div><small id="mapStatus" class="srOnly" aria-live="polite"></small></div>`
+ return summary+'<div class="itinerary routing foodRouting">'+body+map+'</div>'
 }
 function saveMeals(){
- const lines=['漫遊臺北 · 美食路線',eating.day+'　'+(eating.area||'不限區域')+'　'+budgetText(eating.cap),'直線總距離 '+len(timeline.map(t=>t.p)).toFixed(2)+' km',...timeline.map(t=>showTime(t.time)+'–'+showTime(t.end)+' '+(t.main?mealNames[t.i]:isSpot(t.p)?'景點':t.p[4])+' '+nameOf(t.p)+' '+(isSpot(t.p)?'':priceOf(t.p))+'\n'+(t.p[7]||'地址未提供')+'\n'+mapURL(t.p)),'營業及步行時間僅供參考。']
+ const lines=['漫遊臺北 · 美食路線',eating.day+'　'+(eating.area||'不限區域')+'　'+budgetText(eating.cap),'直線總距離 '+(len(timeline.map(t=>t.p))+foodApproach()).toFixed(2)+' km',...timeline.map(t=>showTime(t.time)+'–'+showTime(t.end)+' '+(t.main?mealNames[t.i]:isSpot(t.p)?'景點':t.p[4])+' '+nameOf(t.p)+' '+(isSpot(t.p)?'':priceOf(t.p))+'\n'+(t.p[7]||'地址未提供')+'\n'+mapURL(t.p)),'營業及步行時間僅供參考。']
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));a.download='漫遊臺北_美食路線_'+eating.day+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-// Sight recommendations use the actual optimized visit sequence, not score order.
+
+// The card only contains the information required to choose a stop.
+icons.landmark='M3 9L12 3L21 9H3M5 10V19M10 10V19M14 10V19M19 10V19M3 21H21';
+icons.palette='M12 3A9 9 0 1 0 12 21H14A2 2 0 0 0 15 17.2A2 2 0 0 1 16 14H19A2 2 0 0 0 21 12A9 9 0 0 0 12 3M7 10h.01M10 6.5h.01M15 6.5h.01M6.5 14.5h.01';
+icons.shopping='M5 7H19L21 21H3L5 7M8 7V6A4 4 0 0 1 16 6V7';
+icons.building='M4 21V5H14V21M14 10H20V21M2 21H22M7 8H11M7 12H11M7 16H11M17 14H18M17 17H18';
+icons.train='M7 19L4 22M17 19L20 22M5 6Q5 3 9 3H15Q19 3 19 6V16Q19 19 16 19H8Q5 19 5 16ZM5 10H19M9 15h.01M15 15h.01';
+icons.tree='M12 22V16M8 16H16Q21 16 18 11L20 11L12 2L4 11H6Q3 16 8 16M3 22H21';
+icons.store='M3 10V7L5 3H19L21 7V10M3 10Q6 13 9 10Q12 13 15 10Q18 13 21 10M5 12V21H19V12M10 21V15H14V21';
+icons.monitor='M3 4H21V16H3ZM12 16V21M7 21H17';
+icons.chevron='M9 5L16 12L9 19';
+icons.info='M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M12 11V16M12 8h.01';
+function spotIcon(p){
+ const n=p[0],c=p[4];
+ const key=/捷運|車站|鐵道/.test(n)?'train':/夜市|市場|商圈|老街/.test(n)?'store':/三創|科技/.test(n)?'monitor':/101|大樓/.test(n)?'building':/公園|步道|山|瀑布|河濱|花園/.test(n)?'tree':/紀念|故宮|寺|廟|宮|祠|古蹟/.test(n)?'landmark':/文創|藝術|博物|美術|展覽|館/.test(n)?'palette':c.includes('購物娛樂')?'shopping':c.includes('戶外休閒')?'tree':c.includes('藝術文創')?'palette':'landmark'
+ return '<span class="spotIcon '+key+'" aria-hidden="true">'+ic(key)+'</span>'
+}
 function scenicJourney(route){
- const list=route.t
- return '<ol class="scenicJourney" aria-label="景點建議拜訪順序">'+list.map((p,i)=>{
-  const title=esc(p[0]).replaceAll('_',' · ')
-  const from=i?'距上一站 '+geoKm(distance(list[i-1],p)):originFix?'距目前位置 '+geoKm(route.approach):'行程起點'
-  const tags=p[4].split('、').slice(0,3).map(c=>'<span class="tag">'+esc(c)+'</span>').join('')
-  return `<li class="scenicStop"><article class="scenicCard">
-   <div class="scenicArt">${art(p)}<span class="stamp"><span class="srOnly">第</span>${String(i+1).padStart(2,'0')}<span class="srOnly">站</span></span></div>
-   <div class="scenicText">
-    <div class="scenicMeta"><span class="muted">${ic('pin')} ${esc(p[1])}</span><span class="star">${rating(p)}</span></div>
-    <h3>${title}</h3><div class="scenicTags">${tags}</div>
-    <div class="scenicFrom">${from}</div>
-   </div>
-   <button class="heart scenicHeart ${likes.includes(p.id)?'liked':''}" aria-label="收藏${esc(p[0])}" aria-pressed="${likes.includes(p.id)}" onclick="like(${p.id})">${ic('heart')}</button>
-   <div class="scenicActions">${btn(ic('food')+' 附近美食',"near="+trip.indexOf(p)+";switchFood('nearby')")}${btn('景點詳情 '+ic('arrow'),'detailsP('+p.id+')','primary')}</div>
-   </article></li>`
- }).join('')+'</ol>'
+ return '<ol class="scenicJourney" aria-label="景點拜訪順序">'+route.t.map(p=>`
+ <li><button class="spotCard" onclick="detailsP(${p.id})" aria-label="查看${esc(nameOf(p))}">
+ ${spotIcon(p)}<span class="spotText"><strong>${esc(nameOf(p))}</strong><span class="star">${rating(p)}</span></span>${ic('chevron')}</button></li>`).join('')+'</ol>'
+}
+function spotFavorite(i){
+ like(i);closeM();detailsP(i)
+}
+function nearFromDetails(i){
+ closeM();near=trip.indexOf(places[i]);if(near<0)near=0;switchFood('nearby')
 }
 function render(){
  if(mapObj){mapObj.stop();mapObj.remove();mapObj=null}
  const food=tab===5||tab===6,spot=tab<3,dl=$('download')
- dl.disabled=food?!timeline.length:locating;dl.hidden=tab===3;dl.title=food?'下載美食路線':'下載景點行程'
+ dl.disabled=food?(!timeline.length||foodLocating):locating;dl.hidden=tab===3;dl.title=food?'下載美食路線':'下載景點行程'
  dl.setAttribute('aria-label',dl.title);dl.innerHTML=ic('save')+'<span>下載行程</span>';dl.onclick=food?saveMeals:downloadTrip
  $('saved').innerHTML=ic('heart')+' 收藏 '+likes.length
  $('nav').innerHTML=['景點','美食','藝文'].map((n,i)=>btn(ic(['pin','food','date'][i])+n,'go('+[0,5,3][i]+')',[spot,food,tab===3][i]?'on':'')).join('')
  $('segments').innerHTML=(food?['美食推薦','美食路線']:spot?['景點推薦','附近美食','景點路線']:[]).map((n,i)=>btn(n,'go('+(food?5+i:i)+')',tab===(food?5+i:i)?'active':'')).join('')
  let out=$('view'),none=empty('目前沒有符合的景點，試試其他行政區或偏好。')
- if(tab===0){const route=sortRoute();out.innerHTML=title('臺北散步地圖',cfg.date+' · '+cfg.d+' · '+trip.length+' 個景點',btn(ic('tune')+' 行程設定','settings()','primary'))+(trip.length?'<div class="scenicSummary"><b>建議拜訪順序</b><span>直線總距離 '+route.total.toFixed(2)+' km</span></div>'+scenicJourney(route)+btn('查看景點路線 '+ic('arrow'),'go(2)','wide'):none)}
+ if(tab===0){const route=sortRoute();out.innerHTML=title('臺北散步地圖','',btn(ic('tune')+' 行程設定','settings()','primary'))+(trip.length?scenicJourney(route)+btn('查看景點路線 '+ic('arrow'),'go(2)','wide'):none)}
  if(tab===1){out.innerHTML=trip.length?nearbyForm()+'<div id="eats"></div>':none;foodList()}
  if(tab===2){out.innerHTML=trip.length?routeUI():none;if(trip.length){drawMap();if(locating)out.querySelector('button[onclick="downloadTrip()"]').disabled=true}}
  if(tab===3)out.innerHTML=activities()
- if(tab===4)out.innerHTML=title('我的收藏',likes.length+' 個景點',btn('返回探索','go(0)'))+(likes.length?cards(likes.map(i=>places[i])):empty('點景點右上角的愛心，就能收藏在這裡。','探索景點','go(0)'))
- if(food){out.innerHTML=dining(tab===6);foodNotice='';if(timeline.length&&(tab===6||!matchMedia("(max-width:800px)").matches))drawMap(timeline.map(t=>t.p))}
+ if(tab===4)out.innerHTML=title('我的收藏',likes.length+' 個景點',btn('返回探索','go(0)'))+(likes.length?scenicJourney({t:likes.map(i=>places[i])}):empty('開啟景點詳細資訊，即可加入收藏。','探索景點','go(0)'))
+ if(food){out.innerHTML=dining(tab===6);foodNotice='';if(timeline.length&&tab===6)drawMap(timeline.map(t=>t.p),foodFix)}
 }
 function switchFood(mode){go(mode==='nearby'?1:5)}
 
-if(typeof matchMedia!=="undefined")matchMedia("(max-width:800px)").addEventListener("change",()=>{if(tab===5)render()})
+
 
 rank();replan();render()</script></html>
