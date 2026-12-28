@@ -745,7 +745,7 @@ button.linkReset:hover{text-decoration:underline}
 .geoFrom label{margin:0;white-space:nowrap;font-size:14px}
 #startAt{max-width:min(420px,100% - 42px);text-overflow:ellipsis}
 .geoCurrent{color:#155ea3;font-weight:bold;margin-right:9px}
-.geoStatus{display:block;margin-top:6px}.geoStatus:empty{margin-top:0}
+.geoStatus{display:block;margin-top:6px}
 .geoWarning{color:#9b430c}
 .geoOrigin{color:#155ea3}
 .geoDot{width:18px;height:18px;display:block;background:#1d76d5;border:3px solid white;border-radius:50%;box-shadow:0 0 0 6px #2679da35,0 1px 5px #132a5660}
@@ -1660,6 +1660,8 @@ header .logo .gondolaLogo{width:29px;height:29px;display:block}
 #view[data-page=nearby] .nearEmptyActions button{min-height:43px}
 @media(max-width:800px){#view[data-page=nearby] .nearCountControls{gap:7px}#view[data-page=nearby] .nearRadiusReset{font-size:12px;padding:6px 8px}}
 
+.prefBox .nearDistrictField label{display:block;margin-bottom:6px;font-weight:600}
+.prefBox .nearDistrictField select{width:100%;height:46px;min-height:46px;padding:8px 12px}
 
 .openingStatus{display:block;width:fit-content;max-width:100%;font-size:13px;line-height:1.45;font-weight:550;white-space:normal;overflow-wrap:anywhere;color:#64706b}
 .openingStatus.open{color:#176952}
@@ -1668,6 +1670,30 @@ header .logo .gondolaLogo{width:29px;height:29px;display:block}
 .browseWords .openingStatus,.mealWords .openingStatus,.foodRouteStop .openingStatus{margin-top:1px}
 .candidateText .openingStatus{margin-top:3px}
 #modal>#prefScroll>.openingStatus{margin-bottom:8px}
+
+/* Approved horizontal geometric travel wordmark. */
+header .brand{gap:16px}
+header .brand .brandName{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:9px;line-height:1;white-space:nowrap;font-family:"Avenir Next","Century Gothic",Arial,sans-serif}
+header .brand .brandCity{font-size:34px;line-height:1.06;letter-spacing:-1.3px;font-weight:750;color:#116257}
+header .brand .brandTagline{font-size:15px;line-height:1.1;font-style:normal;font-weight:550;letter-spacing:.4px;color:#82958d}
+@media(max-width:800px){
+ header .brand{gap:12px}
+ header .brand .brandName{gap:7px}
+ header .brand .brandCity{font-size:27px;letter-spacing:-.9px}
+ header .brand .brandTagline{font-size:13px;letter-spacing:.2px}
+}
+@media(max-width:400px){
+ header .brand{gap:10px}
+ header .brand .brandName{gap:6px}
+ header .brand .brandCity{font-size:24px}
+ header .brand .brandTagline{font-size:12px}
+}
+@media(max-width:350px){
+ header .brand{gap:9px}
+ header .brand .brandName{gap:5px}
+ header .brand .brandCity{font-size:23px}
+ header .brand .brandTagline{font-size:11px}
+}
 </style>
 <div id="startupSplash" role="status" aria-label="正在載入 TAIPEI IN A DAY">
  <div class="splashContent"><div class="splashWordmark">TAIPEI</div>
@@ -1760,7 +1786,7 @@ function setNearbyGroup(key){
  foodList();box?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 }
 const cats=['文化歷史','藝術文創','購物娛樂','戶外休閒','親子教育'],kinds=[...new Set(foods.flatMap(foodCats))],districts=['不限區域',...new Set(places.map(p=>p[1]))],prices=[100,200,400,600,800,1000,1200,1400,1600,1800,2000];
-let cfg={d:districts[0],date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),w:[3,3,0,0,0],a:.7,n:5,k:[],lo:100,hi:800},tab=0,trip=[],start=0,near=0,likes=[],limit=9,query='',mapObj,draft;
+let cfg={d:districts[0],date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),w:[3,3,0,0,0],a:.7,n:5,k:[],lo:100,hi:800,nearDistrict:districts[0]},tab=0,trip=[],start=0,near=0,likes=[],limit=9,query='',mapObj,draft;
 const distance=(a,b)=>{let r=Math.PI/180;return 12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((a[2]-b[2])*r/2)**2+Math.cos(a[2]*r)*Math.cos(b[2]*r)*Math.sin((a[3]-b[3])*r/2)**2)))};
 let logs=places.filter(p=>p[5]!=null&&p[5]>=0).map(p=>Math.log1p(p[5])),min=Math.min(...logs),max=Math.max(...logs);
 function rank(){places.forEach((p,i)=>{p.id=i;p.hot=p[5]==null||p[5]<0?null:max===min?.5:(Math.log1p(p[5])-min)/(max-min);p.fit=cats.reduce((a,c,i)=>a+(p[4].includes(c)?cfg.w[i]:0),0)/cfg.w.reduce((a,b)=>a+b);p.score=p.hot==null?p.fit:cfg.a*p.fit+(1-cfg.a)*p.hot});trip=places.filter(p=>p.fit>0&&(cfg.d===districts[0]||p[1]===cfg.d)).sort((a,b)=>b.score-a.score).slice(0,cfg.n);near=start=0}
@@ -1815,9 +1841,10 @@ function originTools(){
   const startChoice=active?
     '<span class="geoCurrent">'+ic('locate')+'目前位置</span>':
     '<label for="startAt">起點</label><select aria-label="起點" id="startAt" onchange="chooseStart(+this.value)">'+opts(trip.map(p=>p[0]),start)+'</select>';
-  const actions=locating?'<button id="cancelFix" onclick="cancelFix()">取消定位</button>':
-    active?'<button id="getFix" onclick="askLocation()">'+ic('locate')+'更新位置</button><button id="dropFix" onclick="clearLocation()">改用景點起點</button>':'';
-  return '<div class="geoTools"><div class="geoRow"><div class="geoFrom">'+startChoice+'</div>'+(actions?'<div class="geoActions">'+actions+'</div>':'')+'</div>'+
+  return '<div class="geoTools"><div class="geoRow"><div class="geoFrom">'+startChoice+'</div><div class="geoActions">'+
+    (locating?'<button id="cancelFix" onclick="cancelFix()">取消定位</button>':
+    (active?'<button id="getFix" onclick="askLocation()">'+ic('locate')+'更新位置</button>':'')+
+      (active?'<button id="dropFix" onclick="clearLocation()">改用景點起點</button>':''))+'</div></div>'+
     '<small class="geoStatus'+(geoError?' geoWarning':'')+'" role="status" aria-live="polite">'+esc(status)+'</small></div>'
 }
 function cancelFix(){
@@ -1891,7 +1918,8 @@ function nearbySettings(){
  prefDialog('周邊篩選',`
    <div id="prefScroll">
     <section id="mealForm">
-      <div><div class="prefLine"><b id="eat">美食分類</b><small id="kindCount"></small></div>
+      <div class="nearDistrictField"><label for="nearDistrict">行政區</label><select id="nearDistrict">${opts(districts,districts.indexOf(cfg.nearDistrict))}</select></div>
+      <div class="prefsSection"><div class="prefLine"><b id="eat">美食分類</b><small id="kindCount"></small></div>
        <div id="kinds" class="mealOptions"></div>
        <button class="mealMore" id="moreMeals" aria-controls="kinds" onclick="expandMeals(false)"></button>
       </div>
@@ -1906,7 +1934,7 @@ function nearbySettings(){
 }
 function applyNearby(){
  if(+$('lo').value>+$('hi').value){$('err').textContent='預算下限不得高於上限。';return}
- cfg.k=draft.k.slice();cfg.lo=prices[$('lo').value];cfg.hi=prices[$('hi').value];
+ cfg.k=draft.k.slice();cfg.lo=prices[$('lo').value];cfg.hi=prices[$('hi').value];cfg.nearDistrict=districts[$('nearDistrict').value];
  nearbyPreferences[nearbyGroup]=cfg.k.slice();
  nearbyRadius=1;limit=9;closeM();
  if(tab===1)foodList();
@@ -2015,7 +2043,7 @@ function nearbyForm(){
 }
 function foodList(){if(!trip.length)return;if(!trip[near])near=0;let p=trip[near];let list=shopData.filter(s=>{
  const f=s.f, cats=foodCats(f).filter(k=>categoryAllowed(k));
- return cats.length&&!!s.d&&(!cfg.k.length||cats.some(k=>cfg.k.includes(k)))&&s.high>=cfg.lo&&(cfg.hi===2000||s.low<=cfg.hi)&&(!query||(f[0]+' '+foodCats(f).join(' ')).toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+ return cats.length&&!!s.d&&(cfg.nearDistrict===districts[0]||s.d===cfg.nearDistrict)&&(!cfg.k.length||cats.some(k=>cfg.k.includes(k)))&&s.high>=cfg.lo&&(cfg.hi===2000||s.low<=cfg.hi)&&(!query||(f[0]+' '+foodCats(f).join(' ')).toLocaleLowerCase().includes(query.toLocaleLowerCase()))
 }).map(s=>s.f);
 list=list.filter(f=>distance(p,f)<=nearbyRadius).sort((a,b)=>distance(p,a)-distance(p,b)||b[6]-a[6]);
 const countControl=nearbyRadius===2?btn('縮回 1 公里','setNearbyRadius(1)','nearRadiusReset'):'';
