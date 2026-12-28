@@ -745,7 +745,7 @@ button.linkReset:hover{text-decoration:underline}
 .geoFrom label{margin:0;white-space:nowrap;font-size:14px}
 #startAt{max-width:min(420px,100% - 42px);text-overflow:ellipsis}
 .geoCurrent{color:#155ea3;font-weight:bold;margin-right:9px}
-.geoStatus{display:block;margin-top:6px}
+.geoStatus{display:block;margin-top:6px}.geoStatus:empty{margin-top:0}
 .geoWarning{color:#9b430c}
 .geoOrigin{color:#155ea3}
 .geoDot{width:18px;height:18px;display:block;background:#1d76d5;border:3px solid white;border-radius:50%;box-shadow:0 0 0 6px #2679da35,0 1px 5px #132a5660}
@@ -1817,10 +1817,9 @@ function originTools(){
   const startChoice=active?
     '<span class="geoCurrent">'+ic('locate')+'目前位置</span>':
     '<label for="startAt">起點</label><select aria-label="起點" id="startAt" onchange="chooseStart(+this.value)">'+opts(trip.map(p=>p[0]),start)+'</select>';
-  return '<div class="geoTools"><div class="geoRow"><div class="geoFrom">'+startChoice+'</div><div class="geoActions">'+
-    (locating?'<button id="cancelFix" onclick="cancelFix()">取消定位</button>':
-    '<button id="getFix" class="'+(active?'':'primary')+'" onclick="askLocation()">'+ic('locate')+(active?'更新位置':'使用目前位置')+'</button>'+
-      (active?'<button id="dropFix" onclick="clearLocation()">改用景點起點</button>':''))+'</div></div>'+
+  const actions=locating?'<button id="cancelFix" onclick="cancelFix()">取消定位</button>':
+    active?'<button id="getFix" onclick="askLocation()">'+ic('locate')+'更新位置</button><button id="dropFix" onclick="clearLocation()">改用景點起點</button>':'';
+  return '<div class="geoTools"><div class="geoRow"><div class="geoFrom">'+startChoice+'</div>'+(actions?'<div class="geoActions">'+actions+'</div>':'')+'</div>'+
     '<small class="geoStatus'+(geoError?' geoWarning':'')+'" role="status" aria-live="polite">'+esc(status)+'</small></div>'
 }
 function cancelFix(){
