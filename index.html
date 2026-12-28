@@ -1203,7 +1203,8 @@ dialog.prefBox .pairFields .dateControl input:is(#day,#journey){
  .mealWords .kind{font-size:13px}
  .foodRecommendation .missing{margin-left:62px}
  .foodRouting{display:flex;flex-direction:column}
- .foodRouting .foodMap{order:-1}
+ .foodRouting .foodMap{order:1;position:static}
+ .foodRouting .foodLegs{order:0}
  .foodRouting .foodMap #map{height:clamp(270px,43vh,390px)}
  .foodLegs{padding:9px 12px}
  .foodRouteStop time{font-size:14px}
@@ -1326,6 +1327,10 @@ dialog.prefBox .pairFields .dateControl input:is(#day,#journey){
  .foodRouteCard strong{font-size:15px;line-height:1.45}
  .foodRouteCard .routeTag{font-size:12.5px;line-height:1.45}
 }
+/* Unified primary place names: match the bold scenic route labels. */
+.stop b,.spotText strong,.scenicText h3,.nameBtn,
+.mealWords strong,.foodRecommendation .mealWords strong,.foodRouteCard strong,
+#view article .body h3,.profile h3{font-weight:800}
 </style>
 <header><div class="inline brand"><div class="logo" id="logo"></div><strong>漫遊臺北</strong><em>TAIPEI DAYS</em></div><nav id="nav" aria-label="主選單"></nav><div class="inline"><button id="saved" onclick="go(4)"></button><button id="download"></button></div></header>
 <main><div id="segments"></div><section id="view"></section></main><dialog id="modal"></dialog><script>/*BSD 2-Clause License
