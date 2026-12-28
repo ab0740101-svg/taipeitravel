@@ -1572,6 +1572,78 @@ header .logo{flex-shrink:0;border-radius:13px}
  #view .restaurantRow .browseIcon{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){#startupSplash{transition:none}.splashLoading i{animation:none}}
+
+/* Elegant travel wordmark, Maokong gondola emblem, and connected scenic list. */
+header .brand .brandName{
+ display:flex;align-items:baseline;gap:7px;font-family:Georgia,"Times New Roman",serif;
+ font-weight:400;line-height:1.05;letter-spacing:0;color:#17594f;white-space:nowrap;
+}
+header .brand .brandCity{font-size:31px;letter-spacing:-1.1px;font-weight:400}
+header .brand .brandTagline{font-size:18px;font-style:italic;font-weight:400;color:#637f73;letter-spacing:-.35px}
+header .brand{gap:10px}
+header .logo{width:42px;height:42px;padding:5px;border-radius:12px;color:#fff;background:#116257}
+header .logo .gondolaLogo{width:29px;height:29px;display:block}
+/* The route rail is outside the individual white cards. No stop numbers are shown. */
+#view[data-page=scenic] .scenicJourney{--rail-gap:12px;gap:var(--rail-gap)}
+#view[data-page=scenic] .scenicJourney li{position:relative;isolation:isolate}
+#view[data-page=scenic] .scenicJourney li::before{
+ content:"";position:absolute;left:23px;top:0;bottom:calc(-1 * var(--rail-gap));width:2px;
+ background:#b9cec4;pointer-events:none;z-index:-1;
+}
+#view[data-page=scenic] .scenicJourney li:first-child::before{top:50%}
+#view[data-page=scenic] .scenicJourney li:last-child::before{bottom:50%}
+#view[data-page=scenic] .scenicJourney li:only-child::before{display:none}
+#view[data-page=scenic] .spotCard{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:48px minmax(0,1fr) 18px;
+ align-items:center;column-gap:24px;min-height:85px;padding:16px 19px 16px 0;
+ background:transparent;border-radius:18px;box-shadow:none;
+}
+#view[data-page=scenic] .spotCard::before{
+ content:"";position:absolute;z-index:-1;inset:0 0 0 58px;background:#fff;border-radius:18px;
+ transition:background .15s ease;pointer-events:none;
+}
+#view[data-page=scenic] .spotCard:is(:hover,:focus-visible)::before{background:#eaf2ec}
+#view[data-page=scenic] .spotCard .spotIcon{justify-self:center;width:45px;height:45px;border-radius:13px;box-shadow:0 0 0 4px #f2f5f1}
+#view[data-page=scenic] .spotText strong{font-weight:650}
+/* Active scenic-interest controls match the existing light-green food category controls. */
+.prefBox .interest.active{background:#e1f3ea;border-color:#44927c}
+.prefBox .interest.active button,.prefBox .interest.active select{color:#095949}
+.prefBox .interest.active .score:before{background:#83ab9b}
+.prefBox .interest.active .score:after{border-color:#52746a}
+.prefBox .interest.active :is(button,select):hover{background:#d5ebdd}
+.prefBox .interest.active select option{color:#173f35;background:#fff}
+@media(max-width:800px){
+ header .brand{gap:9px}
+ header .logo{width:38px;height:38px;border-radius:11px;padding:5px}
+ header .logo .gondolaLogo{width:26px;height:26px}
+ header .brand .brandName{gap:6px}
+ header .brand .brandCity{font-size:27px;letter-spacing:-.9px}
+ header .brand .brandTagline{font-size:16px}
+ #view[data-page=scenic] .scenicJourney{--rail-gap:11px}
+ #view[data-page=scenic] .scenicJourney li::before{left:21px}
+ #view[data-page=scenic] .spotCard{grid-template-columns:44px minmax(0,1fr) 15px;column-gap:19px;min-height:78px;padding:14px 13px 14px 0}
+ #view[data-page=scenic] .spotCard::before{left:53px;border-radius:16px}
+ #view[data-page=scenic] .spotCard .spotIcon{width:41px;height:41px;border-radius:12px}
+}
+@media(max-width:400px){
+ header .brand{gap:7px}
+ header .brand .brandName{gap:4px}
+ header .brand .brandCity{font-size:25px}
+ header .brand .brandTagline{font-size:14px}
+ header .logo{width:33px;height:33px}
+ header .logo .gondolaLogo{width:24px;height:24px}
+ header #download{font-size:13px;padding:8px 10px;min-height:38px}
+}
+@media(max-width:350px){
+ header .brand .brandCity{font-size:23px}
+ header .brand .brandTagline{font-size:15px}
+ header .logo{width:35px;height:35px}
+ header #download{padding:6px 8px;font-size:12px}
+ #view[data-page=scenic] .spotCard{grid-template-columns:40px minmax(0,1fr) 14px;column-gap:16px;padding-right:10px}
+ #view[data-page=scenic] .scenicJourney li::before{left:19px}
+ #view[data-page=scenic] .spotCard::before{left:46px}
+ #view[data-page=scenic] .spotCard .spotIcon{width:37px;height:37px}
+}
 </style>
 <div id="startupSplash" role="status" aria-label="正在載入 TAIPEI IN A DAY">
  <div class="splashContent"><div class="splashWordmark">TAIPEI</div>
@@ -1592,7 +1664,7 @@ function finishStartupSplash(){
 }
 setTimeout(finishStartupSplash,4500);
 </script>
-<header><div class="inline brand"><div class="logo" id="logo"></div><strong class="brandName">TAIPEI IN A DAY</strong></div><nav id="nav" aria-label="主選單"></nav><div class="inline"><button id="saved" onclick="go(4)"></button><button id="download"></button></div></header>
+<header><div class="inline brand"><div class="logo" id="logo"></div><strong class="brandName" aria-label="Taipei in a Day"><span class="brandCity">Taipei</span><span class="brandTagline">in a Day</span></strong></div><nav id="nav" aria-label="主選單"></nav><div class="inline"><button id="saved" onclick="go(4)"></button><button id="download"></button></div></header>
 <main><div id="segments"></div><section id="view"></section></main><dialog id="modal"></dialog><script>/*BSD 2-Clause License
 
 Copyright (c) 2010-2023, Volodymyr Agafonkin
@@ -1631,7 +1703,7 @@ const [places,foods,metro,events]=[[["關渡碼頭貨櫃市集", "北投區", 25
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icons={pin:'M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10 M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10',heart:'M12 21L3 12C-3 3 8 0 12 7C16 0 27 3 21 12Z',save:'M12 3V16M7 11L12 16L17 11M3 16V21H21V16',food:'M4 3V9Q7 14 10 9V3M7 3V21M19 21V3Q14 6 15 13H19',route:'M2 6L9 3L15 6L22 3V18L15 21L9 18L2 21ZM9 3V18M15 6V21',date:'M3 5H21V21H3ZM7 3V7M17 3V7M3 10H21M8 15H10M14 15H16',tune:'M3 6H8M12 6H21M3 17H13M17 17H21M8 4H12V8H8ZM13 15H17V19H13Z',arrow:'M3 12H21M15 6L21 12L15 18',close:'M5 5L19 19M5 19L19 5',compass:'M12 2A10 10 0 1 1 11.99 2M17 7L14 14L7 17L10 10Z'};
 const ic=k=>'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
-$('logo').innerHTML=ic('compass');
+$('logo').innerHTML='<svg class="gondolaLogo" viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13 50 6M28 9.5V20M18 20H38Q42 20 42 24V40Q42 45 37 45H19Q14 45 14 40V24Q14 20 18 20ZM14 34H42M28 20V34"/></svg>';
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function art(p){
 let n=p[0],type=/松山文創/.test(n)?5:/紀念堂|寺|廟|宮|祠|故宮/.test(n)?0:/園區|博物|文創|藝術|館|展覽/.test(n)?1:/夜市|街|商圈|市場/.test(n)?2:/101|大樓|信義/.test(n)?3:4;
