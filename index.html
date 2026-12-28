@@ -1663,13 +1663,28 @@ header .logo .gondolaLogo{width:29px;height:29px;display:block}
 .prefBox .nearDistrictField label{display:block;margin-bottom:6px;font-weight:600}
 .prefBox .nearDistrictField select{width:100%;height:46px;min-height:46px;padding:8px 12px}
 
-.openingStatus{display:block;width:fit-content;max-width:100%;font-size:13px;line-height:1.45;font-weight:550;white-space:normal;overflow-wrap:anywhere;color:#64706b}
-.openingStatus.open{color:#176952}
-.openingStatus.soon{color:#995b20}
-.openingStatus.closed,.openingStatus.unknown{color:#68716d}
+.openingStatus{display:block;box-sizing:border-box;width:fit-content;max-width:100%;padding:3px 8px;border:1px solid #cbd1ce;border-radius:7px;background:#edf0ee;color:#5b6560;font-size:13px;line-height:1.35;font-weight:600;white-space:normal;overflow-wrap:anywhere;letter-spacing:0}
+.openingStatus.open,.openingStatus.soon{color:#155d4c;background:#e3f0e8;border-color:#a5c9b6}
+.openingStatus.closed,.openingStatus.unknown{color:#5b6560;background:#edf0ee;border-color:#cbd1ce}
 .browseWords .openingStatus,.mealWords .openingStatus,.foodRouteStop .openingStatus{margin-top:1px}
 .candidateText .openingStatus{margin-top:3px}
 #modal>#prefScroll>.openingStatus{margin-bottom:8px}
+
+/* Scenic route origin: same switch language as the travel settings. */
+.scenicOrigin.geoTools{margin:10px 0 18px;padding:0 16px;background:#fff;border-radius:15px}
+.scenicOrigin .routeGeoToggle{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;margin:0;padding:10px 0;cursor:pointer;font-size:15px;font-weight:650;color:#225047}
+.scenicOrigin .routeGeoToggle span{display:flex;align-items:center;gap:8px}
+.scenicOrigin .routeGeoToggle span svg{width:20px;height:20px;flex:none}
+.scenicOrigin .routeGeoToggle input{appearance:none;-webkit-appearance:none;display:block;position:relative;margin:0;padding:0;flex:none;width:44px;height:26px;border-radius:20px;background:#bbc9c5;border:0;cursor:pointer}
+.scenicOrigin .routeGeoToggle input:checked{background:var(--green)}
+.scenicOrigin .routeGeoToggle input:focus-visible{outline:2px solid #14665a;outline-offset:3px}
+.scenicOrigin .routeOriginDetail{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e9eeeb;padding:10px 0;min-width:0}
+.scenicOrigin .routeOriginDetail label{font-size:13px;color:#60756d;white-space:nowrap;margin:0;font-weight:550}
+.scenicOrigin #startAt{width:min(100%,400px);max-width:calc(100% - 85px);min-width:0;flex:0 1 auto;background-color:#f7f9f6;font-size:14px;min-height:40px}
+.scenicOrigin .geoStatus{display:block;margin:0;flex:1;line-height:1.5}
+.scenicOrigin .routeOriginRefresh{display:flex;align-items:center;gap:5px;flex:none;min-height:36px;padding:7px 10px;border:1px solid #c4d8ce;background:#eaf2ed;font-size:13px;font-weight:600;color:#14665a}
+.scenicOrigin .routeOriginRefresh svg{width:14px;height:14px}
+@media(max-width:560px){.scenicOrigin.geoTools{padding:0 14px}.scenicOrigin .routeOriginDetail{gap:8px}.scenicOrigin .routeGeoToggle{min-height:54px}}
 </style>
 <div id="startupSplash" role="status" aria-label="正在載入 TAIPEI IN A DAY">
  <div class="splashContent"><div class="splashWordmark">TAIPEI</div>
@@ -1810,18 +1825,18 @@ function askLocation(){
   }catch(e){failed({code:e.name==='SecurityError'?1:2})}
 }
 function chooseStart(index){resetLocation();start=index;render()}
+function toggleRouteOrigin(checked){
+  if(checked)askLocation();else clearLocation();
+  $('routeGeoOpt')?.focus({preventScroll:true})
+}
 function originTools(){
-  const active=!!originFix;
+  const active=!!originFix,enabled=active||locating;
   const status=locating?'正在取得位置，請允許瀏覽器使用定位。':geoError||(
-    active?'定位於 '+originFix.time+(originFix.radius==null?'':'，估計誤差約 '+geoKm(originFix.radius/1000))+'。移動後可更新位置。':'');
-  const startChoice=active?
-    '<span class="geoCurrent">'+ic('locate')+'目前位置</span>':
-    '<label for="startAt">起點</label><select aria-label="起點" id="startAt" onchange="chooseStart(+this.value)">'+opts(trip.map(p=>p[0]),start)+'</select>';
-  return '<div class="geoTools"><div class="geoRow"><div class="geoFrom">'+startChoice+'</div><div class="geoActions">'+
-    (locating?'<button id="cancelFix" onclick="cancelFix()">取消定位</button>':
-    '<button id="getFix" class="'+(active?'':'primary')+'" onclick="askLocation()">'+ic('locate')+(active?'更新位置':'使用目前位置')+'</button>'+
-      (active?'<button id="dropFix" onclick="clearLocation()">改用景點起點</button>':''))+'</div></div>'+
-    '<small class="geoStatus'+(geoError?' geoWarning':'')+'" role="status" aria-live="polite">'+esc(status)+'</small></div>'
+    active?'定位於 '+originFix.time+(originFix.radius==null?'':'，估計誤差約 '+geoKm(originFix.radius/1000))+'。':'');
+  const startChoice=!enabled?'<div class="routeOriginDetail"><label for="startAt">景點起點</label><select aria-label="景點起點" id="startAt" onchange="chooseStart(+this.value)">'+opts(trip.map(p=>p[0]),start)+'</select></div>':'';
+  const feedback=status?'<div class="routeOriginDetail routeOriginFeedback"><small class="geoStatus'+(geoError?' geoWarning':'')+'" role="status" aria-live="polite">'+esc(status)+'</small>'+
+    (active&&!locating?'<button type="button" class="routeOriginRefresh" onclick="askLocation()" aria-label="更新目前位置">'+ic('locate')+'更新位置</button>':'')+'</div>':'';
+  return '<div class="geoTools scenicOrigin"><label class="toggleRow routeGeoToggle"><span>'+ic('locate')+'從目前位置出發</span><input type="checkbox" role="switch" id="routeGeoOpt" aria-label="從目前位置出發" '+(enabled?'checked ':'')+'onchange="toggleRouteOrigin(this.checked)"></label>'+startChoice+feedback+'</div>'
 }
 function cancelFix(){
   ++fixId;clearTimeout(fixTimeout);locating=false;geoError='';refreshRoute()
